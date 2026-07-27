@@ -1,0 +1,52 @@
+---
+import Section from "./ui/Section.astro";
+import SectionHeading from "./ui/SectionHeading.astro";
+import Icon from "./ui/Icon.astro";
+import type { IconName } from "./ui/icons";
+import { t, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+
+/**
+ * Icon and container tone per feature, positional — the copy lives in i18n, the
+ * presentation lives here, so a translator never has to touch a colour token.
+ * Tones are scattered rather than strictly alternating: a 3-column grid with
+ * parity-based alternation produces solid vertical stripes.
+ */
+const style: { icon: IconName; tone: string }[] = [
+  { icon: "settle", tone: "bg-primary-container text-on-primary-container" },
+  {
+    icon: "offline",
+    tone: "bg-secondary-container text-on-secondary-container",
+  },
+  { icon: "currency", tone: "bg-surface-variant text-on-surface-variant" },
+  { icon: "split", tone: "bg-secondary-container text-on-secondary-container" },
+  { icon: "placeholder", tone: "bg-surface-variant text-on-surface-variant" },
+  { icon: "guest", tone: "bg-primary-container text-on-primary-container" },
+];
+---
+
+<Section id="features" labelledby="features-heading">
+  <SectionHeading
+    id="features-heading"
+    title={s.features.heading}
+    sub={s.features.sub}
+  />
+
+  <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      s.features.items.map((item, i) => (
+        <li class:list={["flex flex-col gap-3 rounded-lg p-6", style[i]!.tone]}>
+          <Icon name={style[i]!.icon} class="size-7" />
+          <h3 class="text-title-lg font-semibold">{item.title}</h3>
+          <p class="text-body-md opacity-90">{item.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

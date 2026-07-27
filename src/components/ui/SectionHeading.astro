@@ -1,0 +1,41 @@
+---
+interface Props {
+  id?: string;
+  title: string;
+  sub?: string;
+  align?: "start" | "center";
+  /** Inverts text colours for use on the dark open-source band. */
+  invert?: boolean;
+}
+
+const { id, title, sub, align = "center", invert = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex flex-col gap-4",
+    align === "center" ? "items-center text-center" : "items-start text-start",
+  ]}
+>
+  <h2
+    id={id}
+    class:list={[
+      "text-headline-md sm:text-display-sm font-bold text-balance",
+      invert ? "text-inverse-on-surface" : "text-on-bg",
+    ]}
+  >
+    {title}
+  </h2>
+  {
+    sub && (
+      <p
+        class:list={[
+          "text-body-lg max-w-[46rem] text-pretty",
+          invert ? "text-inverse-on-surface/80" : "text-on-surface-variant",
+        ]}
+      >
+        {sub}
+      </p>
+    )
+  }
+</div>

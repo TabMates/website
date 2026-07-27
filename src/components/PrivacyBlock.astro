@@ -1,0 +1,66 @@
+---
+import Section from "./ui/Section.astro";
+import Icon from "./ui/Icon.astro";
+import type { IconName } from "./ui/icons";
+import Button from "./ui/Button.astro";
+import { localizePath, t, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+
+/**
+ * Every claim here is checkable in the app source, which is the point of making
+ * them: no-ads (no advertising SDK in libs.versions.toml), no-analytics (Firebase
+ * Analytics explicitly deactivated in androidApp/src/main/AndroidManifest.xml:19-22),
+ * EU hosting (PRIVACY.md:105,171), three permissions (the only <uses-permission>
+ * entries across every manifest in the repo).
+ */
+const icons: IconName[] = ["no-ads", "no-analytics", "server", "key"];
+---
+
+<Section
+  id="privacy"
+  labelledby="privacy-heading"
+  bleed="bg-secondary-container text-on-secondary-container"
+>
+  <div class="flex flex-col items-start gap-4">
+    <h2
+      id="privacy-heading"
+      class="max-w-[20ch] text-headline-md font-bold text-balance sm:text-display-sm"
+    >
+      {s.privacyBlock.heading}
+    </h2>
+    <p class="max-w-[52ch] text-body-lg text-pretty opacity-85">
+      {s.privacyBlock.sub}
+    </p>
+  </div>
+
+  <ul class="mt-12 grid gap-x-8 gap-y-9 sm:grid-cols-2">
+    {
+      s.privacyBlock.claims.map((claim, i) => (
+        <li class="flex gap-4">
+          <Icon name={icons[i]!} class="mt-0.5 size-6 shrink-0" />
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-title-lg font-semibold">{claim.title}</h3>
+            <p class="text-body-md text-pretty opacity-85">{claim.body}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-12">
+    <Button
+      href={localizePath("privacy", locale)}
+      variant="secondary"
+      pill
+      iconEnd="arrow-right"
+    >
+      {s.privacyBlock.link}
+    </Button>
+  </div>
+</Section>

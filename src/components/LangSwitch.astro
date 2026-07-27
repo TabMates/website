@@ -1,0 +1,35 @@
+---
+import {
+  alternatePath,
+  otherLocale,
+  t,
+  HTML_LANG,
+  type Locale,
+} from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+const target = otherLocale(locale);
+const href = alternatePath(Astro.url.pathname, target);
+---
+
+{
+  /* A link, not a <select>: it is one alternative, it works without JS, and it
+     tells crawlers the two pages are translations of each other. `hreflang` and
+     `lang` are set to the *target* language so a screen reader announces
+     "Auf Deutsch ansehen" with German pronunciation. */
+}
+<a
+  href={href}
+  hreflang={HTML_LANG[target]}
+  lang={HTML_LANG[target]}
+  class="inline-flex items-center rounded-pill px-3 py-2 text-label-lg font-semibold text-on-surface-variant uppercase transition-colors hover:bg-surface-variant hover:text-on-bg"
+  title={s.lang.switchTo}
+>
+  <span aria-hidden="true">{target}</span>
+  <span class="sr-only">{s.lang.switchTo}</span>
+</a>

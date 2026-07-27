@@ -1,0 +1,79 @@
+name: Deploy
+
+# Builds the Astro site and publishes it to GitHub Pages at tabmates.de.
+# The app itself lives in TabMates/app and deploys separately to app.tabmates.de —
+# nothing here touches that.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; queue instead, and don't cancel a run that is
+# already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CUSTOM_DOMAIN: tabmates.de
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # The screenshots are LFS objects. Without this the checkout yields
+          # 130-byte pointer files and sharp fails on them during the build.
+          lfs: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        # strict turns an unfilled TODO placeholder into a build failure, so a
+        # half-finished page can never reach production.
+        env:
+          CHECK_PLACEHOLDERS: strict
+        run: npm run build
+
+      - name: Add CNAME for the custom domain
+        # Actions-sourced Pages deployments replace the entire artifact, so if the
+        # CNAME file is not part of every deploy, GitHub drops the custom-domain
+        # binding and the site falls back to <org>.github.io.
+        run: echo "$CUSTOM_DOMAIN" > dist/CNAME
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
