@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+/**
+ * Pure-CSS device bezel. No frame is baked into the PNGs, so screenshots stay
+ * swappable (drop a new file in src/assets/screenshots, done) and the bezel
+ * restyles with the theme instead of being a fixed light-mode image.
+ */
+interface Props {
+  light: ImageMetadata;
+  dark: ImageMetadata;
+  alt: string;
+  /** Rendered CSS width of the device. */
+  width?: number;
+  loading?: "eager" | "lazy";
+  class?: string;
+}
+
+const {
+  light,
+  dark,
+  alt,
+  width = 288,
+  loading = "lazy",
+  class: className = "",
+} = Astro.props;
+
+// The PNGs are 1080x2424; ask sharp for 2x the rendered width so the shot stays
+// crisp on high-DPI displays without shipping the full 1080px original.
+const renderWidth = width * 2;
+---
+
+<div
+  class:list={[
+    "relative shrink-0 rounded-[2.25rem] border-[6px] border-inverse-surface bg-inverse-surface shadow-[0_12px_40px_-12px_rgb(32_26_23_/_0.35)]",
+    className,
+  ]}
+  style={`width:${width}px`}
+>
+  {/* Screen. overflow-hidden clips the shot to the bezel's inner radius. */}
+  <div class="relative overflow-hidden rounded-[1.75rem] bg-bg">
+    <Image
+      src={light}
+      alt={alt}
+      width={renderWidth}
+      densities={[1]}
+      loading={loading}
+      decoding="async"
+      class="block h-auto w-full dark:hidden"
+    />
+    <Image
+      src={dark}
+      alt={alt}
+      width={renderWidth}
+      densities={[1]}
+      loading={loading}
+      decoding="async"
+      class="hidden h-auto w-full dark:block"
+    />
+  </div>
+</div>

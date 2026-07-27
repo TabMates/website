@@ -1,0 +1,99 @@
+---
+import Logo from "./ui/Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import LangSwitch from "./LangSwitch.astro";
+import Button from "./ui/Button.astro";
+import { localizePath, t, type Locale } from "../i18n/utils";
+import { WEB_APP_URL } from "../config";
+
+interface Props {
+  locale: Locale;
+  /** Legal pages have no in-page sections, so the anchor nav is dropped. */
+  minimal?: boolean;
+  /** For pages with no translated counterpart to switch to — see 404.astro. */
+  noLangSwitch?: boolean;
+}
+
+const { locale, minimal = false, noLangSwitch = false } = Astro.props;
+const s = t(locale);
+const home = localizePath("", locale);
+
+// Anchors always point at the home page of the current locale, so the header
+// still navigates correctly from /privacy/.
+const links = [
+  { href: `${home}#features`, label: s.nav.features },
+  { href: `${home}#how-it-works`, label: s.nav.howItWorks },
+  { href: `${home}#privacy`, label: s.nav.privacy },
+  { href: `${home}#open-source`, label: s.nav.openSource },
+];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-transparent bg-bg/90 backdrop-blur-md transition-[border-color,background-color] duration-200"
+>
+  <div
+    class="mx-auto flex h-16 w-full max-w-[70rem] items-center gap-4 px-5 sm:px-8"
+  >
+    <a href={home} class="flex items-center" aria-label="TabMates">
+      <Logo size={30} />
+    </a>
+
+    {
+      !minimal && (
+        <nav
+          class="ml-6 hidden items-center gap-1 lg:flex"
+          aria-label={s.nav.features}
+        >
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class="rounded-pill px-3 py-2 text-label-lg text-on-surface-variant transition-colors hover:bg-surface-variant hover:text-on-bg"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    <div class="ml-auto flex items-center gap-1">
+      {!noLangSwitch && <LangSwitch locale={locale} />}
+      <ThemeToggle locale={locale} />
+      {
+        /* Visibility lives on a wrapper, not on the Button's own class list:
+           `hidden` and the Button's base `inline-flex` are same-specificity
+           utilities, so which one wins depends on stylesheet order, not on the
+           order they appear in the class attribute. On a 390px viewport the
+           button stayed visible and wrapped onto two lines. */
+      }
+      <div class="ml-2 hidden sm:block">
+        <Button href={WEB_APP_URL} variant="primary" pill external>
+          {s.cta.webApp}
+        </Button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  // Border only appears once the page is scrolled, so the header sits flush with
+  // the hero at rest. IntersectionObserver on a zero-height sentinel avoids a
+  // scroll listener firing on every frame.
+  (function () {
+    const header = document.getElementById("site-header");
+    if (!header) return;
+    const sentinel = document.createElement("div");
+    sentinel.style.cssText = "position:absolute;top:0;height:1px;width:1px";
+    document.body.prepend(sentinel);
+    new IntersectionObserver(
+      ([entry]) => {
+        header.classList.toggle(
+          "border-outline-variant",
+          !entry.isIntersecting,
+        );
+      },
+      { threshold: 0 },
+    ).observe(sentinel);
+  })();
+</script>

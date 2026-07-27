@@ -1,0 +1,58 @@
+---
+import LogoMark from "../../assets/logo.svg";
+
+/**
+ * The TabMates mark plus wordmark.
+ *
+ * The mark is the real vector from the app repo (docs/images/logo.svg, identical
+ * to core/designsystem/.../drawable/ic_logo.xml), imported through astro:assets so
+ * Astro inlines it — no extra request, no hand-transcribed path data that could
+ * drift from the source. Its two-tone fill (#FBE9C7 cream / #D2762A burnt orange)
+ * is baked into the file and is deliberately not the UI primary #B05530.
+ *
+ * The wordmark is live text rather than logo_with_text.svg: it stays crisp at any
+ * size, inherits the theme's foreground colour, and is selectable by screen readers.
+ */
+interface Props {
+  /** Hide the wordmark and render the mark alone. */
+  markOnly?: boolean;
+  /** Rendered height in px. Width follows the mark's own aspect ratio. */
+  size?: number;
+  class?: string;
+}
+
+const { markOnly = false, size = 32, class: className = "" } = Astro.props;
+
+// The mark's viewBox is 477.505 x 518.98 — taller than it is wide. Forcing a
+// square would squash the receipt, so width is derived from the source ratio.
+const MARK_ASPECT = 477.505 / 518.98;
+const markWidth = Math.round(size * MARK_ASPECT);
+---
+
+<span class:list={["inline-flex items-center gap-2.5", className]}>
+  <LogoMark
+    width={markWidth}
+    height={size}
+    class="shrink-0"
+    aria-hidden="true"
+  />
+  {
+    /* Two-tone wordmark, matching the Play Store feature graphic: "Tab" in the
+       logo's burnt orange, "Mates" in the theme foreground so it inverts in dark
+       mode instead of staying dark-on-dark.
+
+       The wrapper is `inline-flex` so the two halves render as "TabMates", not
+       "Tab Mates": a flex container drops whitespace-only text nodes between its
+       children, which makes the pairing immune to however the formatter decides
+       to wrap these lines. */
+  }
+  {
+    !markOnly && (
+      <span class="inline-flex text-title-lg font-bold tracking-tight">
+        <span class="text-brand-orange">Tab</span>
+        <span class="text-on-bg">Mates</span>
+      </span>
+    )
+  }
+  {markOnly && <span class="sr-only">TabMates</span>}
+</span>

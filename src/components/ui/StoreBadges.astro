@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { t, type Locale } from "../../i18n/utils";
+import { WEB_APP_URL, PLAY_STORE_URL, RELEASES_URL } from "../../config";
+import playBadgeEn from "../../assets/badges/google-play-en.png";
+import playBadgeDe from "../../assets/badges/google-play-de.png";
+
+/**
+ * The download cluster: web app, Play Store, and a direct APK link.
+ *
+ * The Play button is Google's **official** localized badge artwork, downloaded
+ * from https://play.google.com/intl/en_us/badges/ and vendored into
+ * src/assets/badges/ so it is served from this origin (the site ships zero
+ * third-party requests). Google's brand guidelines require the unmodified badge:
+ * do not recolour it, do not crop it, and do not fall below 40px of visible badge
+ * height. The PNG's own transparent margin is the mandated clear space, so scale
+ * the whole image rather than trimming it.
+ */
+interface Props {
+  locale: Locale;
+  align?: "start" | "center";
+  showApk?: boolean;
+}
+
+const { locale, align = "start", showApk = true } = Astro.props;
+const s = t(locale);
+
+const playBadge = locale === "de" ? playBadgeDe : playBadgeEn;
+
+// The source is 646x250, of which the black badge occupies ~82% of the height.
+// 164px wide renders the visible badge at ~52px — matching the height of the
+// adjacent `size="lg"` pill, and comfortably above Google's 40px minimum.
+const BADGE_WIDTH = 164;
+---
+
+<div
+  class:list={[
+    "flex flex-col gap-3",
+    align === "center" ? "items-center" : "items-start",
+  ]}
+>
+  <div
+    class:list={[
+      "flex flex-wrap items-center gap-3",
+      align === "center" ? "justify-center" : "justify-start",
+    ]}
+  >
+    <Button href={WEB_APP_URL} variant="primary" size="lg" pill external>
+      {s.cta.webApp}
+      <Icon name="arrow-right" class="size-5 shrink-0" />
+    </Button>
+
+    <a
+      href={PLAY_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex shrink-0 rounded-sm transition-opacity hover:opacity-85"
+    >
+      <Image
+        src={playBadge}
+        alt={s.cta.googlePlay}
+        width={BADGE_WIDTH}
+        densities={[1, 2]}
+        loading="eager"
+        class="h-auto"
+        style={`width:${BADGE_WIDTH}px`}
+      />
+    </a>
+  </div>
+
+  {
+    showApk && (
+      <Button
+        href={RELEASES_URL}
+        variant="text"
+        icon="download"
+        external
+        class="text-body-md"
+      >
+        {s.cta.apk}
+      </Button>
+    )
+  }
+</div>

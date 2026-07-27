@@ -1,0 +1,68 @@
+---
+import PhoneFrame from "./ui/PhoneFrame.astro";
+import StoreBadges from "./ui/StoreBadges.astro";
+import { t, type Locale } from "../i18n/utils";
+import homeLight from "../assets/screenshots/home-light.png";
+import homeDark from "../assets/screenshots/home-dark.png";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+---
+
+<section class="relative overflow-hidden">
+  {
+    /* A soft peach wash behind the hero only. Flat colour, no gradient — the app
+       uses no gradients anywhere (grep for Brush in the app: zero hits). */
+  }
+  {
+    /* Covers the whole section, not a fixed percentage: a partial-height wash
+       puts a hard horizontal edge across the middle of the phone render, which
+       reads as a rendering bug rather than a design. Lighter in dark mode, where
+       35% of the container colour turns muddy against the near-black background. */
+  }
+  <div
+    class="pointer-events-none absolute inset-0 bg-primary-container/35 dark:bg-primary-container/12"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto grid w-full max-w-[70rem] gap-12 px-5 pt-16 pb-20 sm:px-8 sm:pt-24 lg:grid-cols-[1.05fr_auto] lg:items-center lg:gap-16 lg:pb-28"
+  >
+    <div class="flex flex-col items-start gap-6">
+      <p
+        class="inline-flex items-center rounded-pill bg-secondary-container px-3.5 py-1.5 text-label-lg font-semibold text-on-secondary-container"
+      >
+        {s.hero.eyebrow}
+      </p>
+
+      <h1
+        class="text-display-sm font-bold text-balance text-on-bg sm:text-display-md lg:text-display-lg"
+      >
+        {s.hero.headline[0]}<br />{s.hero.headline[1]}
+      </h1>
+
+      <p class="max-w-[46ch] text-body-lg text-pretty text-on-surface-variant">
+        {s.hero.sub}
+      </p>
+
+      <div class="mt-2">
+        <StoreBadges locale={locale} />
+      </div>
+    </div>
+
+    <div class="flex justify-center lg:justify-end">
+      <PhoneFrame
+        light={homeLight}
+        dark={homeDark}
+        alt={s.hero.screenshotAlt}
+        width={300}
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>

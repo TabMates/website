@@ -1,0 +1,44 @@
+---
+import Section from "./ui/Section.astro";
+import SectionHeading from "./ui/SectionHeading.astro";
+import Icon from "./ui/Icon.astro";
+import { t, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+---
+
+{
+  /* Native <details>/<summary>: keyboard accessible, findable by in-page search
+     when open, and works with JavaScript disabled. No accordion script needed. */
+}
+<Section labelledby="faq-heading">
+  <SectionHeading id="faq-heading" title={s.faq.heading} align="start" />
+
+  <ul
+    class="mt-10 max-w-[52rem] divide-y divide-outline-variant border-y border-outline-variant"
+  >
+    {
+      s.faq.items.map((item) => (
+        <li>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-title-lg font-semibold text-on-bg transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <Icon
+                name="chevron-down"
+                class="size-5 shrink-0 text-on-surface-variant transition-transform duration-200 group-open:-rotate-180"
+              />
+            </summary>
+            <p class="max-w-[60ch] pb-6 text-body-lg text-pretty text-on-surface-variant">
+              {item.a}
+            </p>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

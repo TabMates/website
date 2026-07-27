@@ -1,0 +1,65 @@
+name: CI
+
+# Runs on every pull request. Deliberately does *not* enforce
+# CHECK_PLACEHOLDERS=strict — a PR carrying an unfinished page should still be
+# reviewable; only the deploy workflow blocks on it.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # The screenshots are LFS objects. Without this the checkout yields
+          # 130-byte pointer files and sharp fails on them during the build.
+          lfs: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Type-check
+        run: npm run check
+
+      - name: Build site
+        run: npm run build
+
+      - name: Check internal links
+        # --offline only resolves links against the built files, so this catches a
+        # renamed page or a dead #anchor without hammering github.com on every PR.
+        #
+        # --root-dir is what makes root-relative hrefs ("/privacy/", the only kind
+        # this site emits) resolvable at all; without it lychee errors on every one
+        # of them. --index-files then maps a directory link to its index.html, so
+        # "/#features" is checked against dist/index.html rather than against a
+        # directory that has no anchors to find.
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress --include-fragments
+            --root-dir "${{ github.workspace }}/dist"
+            --index-files index.html
+            'dist/**/*.html'
+          fail: true
