@@ -45,7 +45,17 @@ jobs:
       - name: Check internal links
         # --offline only resolves links against the built files, so this catches a
         # renamed page or a dead #anchor without hammering github.com on every PR.
+        #
+        # --root-dir is what makes root-relative hrefs ("/privacy/", the only kind
+        # this site emits) resolvable at all; without it lychee errors on every one
+        # of them. --index-files then maps a directory link to its index.html, so
+        # "/#features" is checked against dist/index.html rather than against a
+        # directory that has no anchors to find.
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --include-fragments 'dist/**/*.html'
+          args: >-
+            --offline --no-progress --include-fragments
+            --root-dir "${{ github.workspace }}/dist"
+            --index-files index.html
+            'dist/**/*.html'
           fail: true
