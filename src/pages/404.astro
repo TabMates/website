@@ -7,11 +7,15 @@ import { localizePath, t } from "../i18n/utils";
  * GitHub Pages serves this file for any unmatched path, at any depth — including
  * under /de/. It is therefore English-only by necessity: the served path is not
  * available to a static page, so there is nothing to branch a locale on.
+ *
+ * For the same reason the language switch is hidden (`noLangSwitch`): there is no
+ * /de/404/ to send anyone to, and this same document is what a German visitor
+ * already got served.
  */
 const s = t("en");
 ---
 
-<Base locale="en" title={s.notFound.title} minimalNav noindex>
+<Base locale="en" title={s.notFound.title} minimalNav noindex noLangSwitch>
   <div
     class="mx-auto flex min-h-[60vh] w-full max-w-[70rem] flex-col items-start justify-center gap-5 px-5 py-24 sm:px-8"
   >

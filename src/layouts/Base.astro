@@ -24,6 +24,8 @@ interface Props {
    * at `/404/` and the hreflang pair would advertise two URLs that do not exist.
    */
   noindex?: boolean;
+  /** Hides the language switch on pages that have no counterpart in the other locale. */
+  noLangSwitch?: boolean;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   description,
   minimalNav = false,
   noindex = false,
+  noLangSwitch = false,
 } = Astro.props;
 const s = t(locale);
 
@@ -142,7 +145,7 @@ const ogImage = new URL("/og-image.png", SITE_URL).href;
       {s.nav.skipToContent}
     </a>
 
-    <Header locale={locale} minimal={minimalNav} />
+    <Header locale={locale} minimal={minimalNav} noLangSwitch={noLangSwitch} />
 
     <main id="main">
       <slot />

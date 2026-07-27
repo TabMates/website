@@ -10,9 +10,11 @@ interface Props {
   locale: Locale;
   /** Legal pages have no in-page sections, so the anchor nav is dropped. */
   minimal?: boolean;
+  /** For pages with no translated counterpart to switch to — see 404.astro. */
+  noLangSwitch?: boolean;
 }
 
-const { locale, minimal = false } = Astro.props;
+const { locale, minimal = false, noLangSwitch = false } = Astro.props;
 const s = t(locale);
 const home = localizePath("", locale);
 
@@ -56,7 +58,7 @@ const links = [
     }
 
     <div class="ml-auto flex items-center gap-1">
-      <LangSwitch locale={locale} />
+      {!noLangSwitch && <LangSwitch locale={locale} />}
       <ThemeToggle locale={locale} />
       {
         /* Visibility lives on a wrapper, not on the Button's own class list:
