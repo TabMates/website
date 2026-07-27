@@ -1,0 +1,324 @@
+/*
+ * TabMates design tokens.
+ *
+ * SOURCE OF TRUTH: TabMatesApp/core/designsystem/src/commonMain/kotlin/de/tabmates/core/
+ * designsystem/theme/{Color,Type,Shape}.kt — every hex below is copied verbatim from there.
+ * If the app's palette changes, change it here too. Nothing in this file may be "designed";
+ * it is a port.
+ */
+
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Class-based dark mode. The inline script in Base.astro stamps `.dark` on <html>
+   before first paint, so there is no flash of the wrong theme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ---- Light color scheme — Color.kt:5-33 ---- */
+  --color-primary: #b05530;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #ffdbcd;
+  --color-on-primary-container: #3c0a00;
+
+  --color-secondary: #2e6f63;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #b4f1e4;
+  --color-on-secondary-container: #00201a;
+
+  --color-tertiary: #655790;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ebddff;
+  --color-on-tertiary-container: #211548;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #410002;
+
+  --color-bg: #fffbff;
+  --color-on-bg: #201a17;
+  --color-surface: #fffbff;
+  --color-on-surface: #201a17;
+  --color-surface-variant: #f5ddd5;
+  --color-on-surface-variant: #53433d;
+
+  --color-outline: #85736c;
+  --color-outline-variant: #d8c2ba;
+
+  --color-inverse-surface: #362f2c;
+  --color-inverse-on-surface: #fbeeea;
+  --color-inverse-primary: #ffb59c;
+
+  /* ---- Extended semantic colors — Color.kt:65-87 ---- */
+  --color-positive: #2e7d32;
+  --color-positive-container: #c8e6c9;
+  --color-on-positive-container: #1b5e20;
+  --color-negative: #c62828;
+  --color-negative-container: #ffcdd2;
+  --color-on-negative-container: #b71c1c;
+  --color-settled: #78909c;
+  --color-settled-container: #e0e7ea;
+  --color-on-settled-container: #455a64;
+
+  /* ---- Brand logo two-tone — docs/images/logo.svg, ic_logo.xml ---- */
+  --color-brand-cream: #fbe9c7;
+  --color-brand-orange: #d2762a;
+
+  /* ---- Shape — Shape.kt:7-14 ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  /* Chips and CTA pills — GroupOverviewScreen.kt:311,363 */
+  --radius-pill: 9999px;
+
+  /* ---- Type scale — Type.kt:10-131, sp rebased to rem, tracking to em ----
+     Display sizes take slightly tighter tracking than the app's near-zero value:
+     Inter needs it at 45px+, where Roboto on a phone does not. Everything from
+     headline down is the app's value converted 1:1. */
+  --text-display-lg: 3.5625rem; /* 57sp */
+  --text-display-lg--line-height: 4rem; /* 64sp */
+  --text-display-lg--letter-spacing: -0.022em;
+  --text-display-md: 2.8125rem; /* 45sp */
+  --text-display-md--line-height: 3.25rem; /* 52sp */
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-sm: 2.25rem; /* 36sp */
+  --text-display-sm--line-height: 2.75rem; /* 44sp */
+  --text-display-sm--letter-spacing: -0.015em;
+
+  --text-headline-lg: 2rem; /* 32sp */
+  --text-headline-lg--line-height: 2.5rem; /* 40sp */
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-md: 1.75rem; /* 28sp */
+  --text-headline-md--line-height: 2.25rem; /* 36sp */
+  --text-headline-sm: 1.5rem; /* 24sp */
+  --text-headline-sm--line-height: 2rem; /* 32sp */
+
+  --text-title-lg: 1.375rem; /* 22sp */
+  --text-title-lg--line-height: 1.75rem; /* 28sp */
+  --text-title-md: 1rem; /* 16sp */
+  --text-title-md--line-height: 1.5rem; /* 24sp */
+  --text-title-md--letter-spacing: 0.009em; /* 0.15sp */
+
+  --text-body-lg: 1rem; /* 16sp */
+  --text-body-lg--line-height: 1.5rem; /* 24sp */
+  --text-body-lg--letter-spacing: 0.016em; /* halved from 0.5sp: Inter is wider than Roboto */
+  --text-body-md: 0.875rem; /* 14sp */
+  --text-body-md--line-height: 1.25rem; /* 20sp */
+  --text-body-md--letter-spacing: 0.018em; /* 0.25sp */
+  --text-body-sm: 0.75rem; /* 12sp */
+  --text-body-sm--line-height: 1rem; /* 16sp */
+  --text-body-sm--letter-spacing: 0.033em; /* 0.4sp */
+
+  --text-label-lg: 0.875rem; /* 14sp */
+  --text-label-lg--line-height: 1.25rem; /* 20sp */
+  --text-label-lg--letter-spacing: 0.007em; /* 0.1sp */
+  --text-label-sm: 0.6875rem; /* 11sp */
+  --text-label-sm--line-height: 1rem; /* 16sp */
+  --text-label-sm--letter-spacing: 0.045em; /* 0.5sp */
+
+  --font-sans:
+    "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/*
+ * Dark scheme — Color.kt:35-63.
+ * Unlayered, so it outranks the `@layer theme` vars Tailwind emits for the block above.
+ * Every utility (bg-primary, text-on-bg, …) resolves through these vars, so the whole
+ * site re-themes without a single `dark:` class in the markup.
+ */
+.dark {
+  --color-primary: #ffb59c;
+  --color-on-primary: #612000;
+  --color-primary-container: #b05530;
+  --color-on-primary-container: #ffdbd0;
+
+  --color-secondary: #98d5c8;
+  --color-on-secondary: #003830;
+  --color-secondary-container: #1a5049;
+  --color-on-secondary-container: #b4f1e4;
+
+  --color-tertiary: #d0bfff;
+  --color-on-tertiary: #36295e;
+  --color-tertiary-container: #4d4077;
+  --color-on-tertiary-container: #ebddff;
+
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+
+  --color-bg: #201a17;
+  --color-on-bg: #ece0dc;
+  --color-surface: #201a17;
+  --color-on-surface: #ece0dc;
+  --color-surface-variant: #53433d;
+  --color-on-surface-variant: #d8c2ba;
+
+  --color-outline: #a08d85;
+  --color-outline-variant: #53433d;
+
+  --color-inverse-surface: #ece0dc;
+  --color-inverse-on-surface: #362f2c;
+  --color-inverse-primary: #b05530;
+
+  --color-positive: #81c784;
+  --color-positive-container: #1b5e20;
+  --color-on-positive-container: #c8e6c9;
+  --color-negative: #ef9a9a;
+  --color-negative-container: #b71c1c;
+  --color-on-negative-container: #ffcdd2;
+  --color-settled: #b0bec5;
+  --color-settled-container: #37474f;
+  --color-on-settled-container: #cfd8dc;
+}
+
+/* ---------------------------------------------------------------- base ---- */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Offset for the sticky header when jumping to an #anchor. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-on-bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Every interactive element gets the same visible focus ring. The app has no
+     equivalent (touch-first), so this is web-only a11y, keyed to the brand color. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::selection {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------- legal MDX prose ---- */
+
+/* Scoped styling for the legal MDX pages. Kept hand-rolled rather than pulling in
+   @tailwindcss/typography: three pages do not justify the dependency, and the
+   plugin's palette would need overriding token-by-token anyway. */
+.legal-prose {
+  max-width: 68ch;
+  font-size: var(--text-body-lg);
+  line-height: 1.7;
+  color: var(--color-on-bg);
+}
+
+.legal-prose > * + * {
+  margin-block-start: 1rem;
+}
+
+.legal-prose h2 {
+  margin-block-start: 2.5rem;
+  margin-block-end: 0.75rem;
+  font-size: var(--text-headline-sm);
+  line-height: var(--text-headline-sm--line-height);
+  font-weight: 600;
+  scroll-margin-top: 6rem;
+}
+
+.legal-prose h3 {
+  margin-block-start: 1.75rem;
+  margin-block-end: 0.5rem;
+  font-size: var(--text-title-lg);
+  line-height: var(--text-title-lg--line-height);
+  font-weight: 600;
+  scroll-margin-top: 6rem;
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  padding-inline-start: 1.5rem;
+}
+
+.legal-prose ul {
+  list-style: disc;
+}
+
+.legal-prose ol {
+  list-style: decimal;
+}
+
+.legal-prose li + li {
+  margin-block-start: 0.375rem;
+}
+
+.legal-prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.legal-prose strong {
+  font-weight: 600;
+}
+
+.legal-prose code {
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-variant);
+  color: var(--color-on-surface-variant);
+}
+
+.legal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-md);
+}
+
+.legal-prose th,
+.legal-prose td {
+  border: 1px solid var(--color-outline-variant);
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.legal-prose th {
+  background-color: var(--color-surface-variant);
+  font-weight: 600;
+}
+
+/* Unfilled placeholders must be impossible to miss in review. Authored in the MDX
+   as <span class="todo">…</span>; no page uses one at the moment. */
+.legal-prose .todo,
+.todo {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+}

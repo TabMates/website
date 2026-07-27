@@ -1,0 +1,60 @@
+---
+import Section from "./ui/Section.astro";
+import SectionHeading from "./ui/SectionHeading.astro";
+import PhoneFrame from "./ui/PhoneFrame.astro";
+import { t, type Locale } from "../i18n/utils";
+import balancesLight from "../assets/screenshots/balances-light.png";
+import balancesDark from "../assets/screenshots/balances-dark.png";
+import expensesLight from "../assets/screenshots/group-expenses-light.png";
+import expensesDark from "../assets/screenshots/group-expenses-dark.png";
+import activityLight from "../assets/screenshots/activity-light.png";
+import activityDark from "../assets/screenshots/activity-dark.png";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+
+const shots = [
+  { light: balancesLight, dark: balancesDark },
+  { light: expensesLight, dark: expensesDark },
+  { light: activityLight, dark: activityDark },
+];
+---
+
+<Section labelledby="showcase-heading" bleed="bg-surface-variant/40">
+  <SectionHeading
+    id="showcase-heading"
+    title={s.showcase.heading}
+    sub={s.showcase.sub}
+  />
+
+  {
+    /* Scroll-snaps on narrow screens instead of stacking three tall phone
+       renders vertically, which would push the rest of the page far down. */
+  }
+  <ul
+    class="mt-14 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible"
+  >
+    {
+      s.showcase.items.map((item, i) => (
+        <li class="flex w-[16rem] shrink-0 snap-center flex-col items-center gap-5 text-center lg:w-auto">
+          <PhoneFrame
+            light={shots[i]!.light}
+            dark={shots[i]!.dark}
+            alt={item.alt}
+            width={244}
+          />
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-title-lg font-semibold text-on-bg">{item.title}</h3>
+            <p class="text-body-md text-pretty text-on-surface-variant">
+              {item.body}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

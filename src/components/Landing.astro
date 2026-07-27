@@ -1,0 +1,31 @@
+---
+import Hero from "./Hero.astro";
+import FeatureGrid from "./FeatureGrid.astro";
+import ScreenshotShowcase from "./ScreenshotShowcase.astro";
+import HowItWorks from "./HowItWorks.astro";
+import PrivacyBlock from "./PrivacyBlock.astro";
+import OpenSourceBlock from "./OpenSourceBlock.astro";
+import Faq from "./Faq.astro";
+import CtaBand from "./CtaBand.astro";
+import type { Locale } from "../i18n/utils";
+
+/**
+ * The whole landing page, locale-parameterised. Both src/pages/index.astro and
+ * src/pages/de/index.astro render this, so section order can never drift between
+ * the two language versions.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<Hero locale={locale} />
+<FeatureGrid locale={locale} />
+<ScreenshotShowcase locale={locale} />
+<HowItWorks locale={locale} />
+<PrivacyBlock locale={locale} />
+<OpenSourceBlock locale={locale} />
+<Faq locale={locale} />
+<CtaBand locale={locale} />

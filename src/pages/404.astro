@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/ui/Button.astro";
+import { localizePath, t } from "../i18n/utils";
+
+/**
+ * GitHub Pages serves this file for any unmatched path, at any depth — including
+ * under /de/. It is therefore English-only by necessity: the served path is not
+ * available to a static page, so there is nothing to branch a locale on.
+ */
+const s = t("en");
+---
+
+<Base locale="en" title={s.notFound.title} minimalNav noindex>
+  <div
+    class="mx-auto flex min-h-[60vh] w-full max-w-[70rem] flex-col items-start justify-center gap-5 px-5 py-24 sm:px-8"
+  >
+    <p class="text-display-md font-bold text-primary">404</p>
+    <h1 class="text-headline-lg font-bold text-on-bg">{s.notFound.title}</h1>
+    <p class="max-w-[46ch] text-body-lg text-pretty text-on-surface-variant">
+      {s.notFound.body}
+    </p>
+    <Button href={localizePath("", "en")} variant="primary" pill class="mt-2">
+      {s.notFound.action}
+    </Button>
+  </div>
+</Base>

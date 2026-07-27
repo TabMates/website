@@ -1,0 +1,79 @@
+---
+import Icon from "./Icon.astro";
+import type { IconName } from "./icons";
+
+/**
+ * Mirrors the app's TabMatesButtonStyle variants
+ * (core/designsystem/.../buttons/TabMatesButton.kt:43-141): a filled primary,
+ * an outlined secondary, and a bare text button. Radius is the app's
+ * MaterialTheme.shapes.small (8dp) unless `pill` is set, which matches the
+ * 20dp+ chips used for in-app CTAs (GroupOverviewScreen.kt:311).
+ */
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "text";
+  size?: "md" | "lg";
+  pill?: boolean;
+  icon?: IconName;
+  iconEnd?: IconName;
+  external?: boolean;
+  class?: string;
+  "aria-label"?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  pill = false,
+  icon,
+  iconEnd,
+  external = false,
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150 disabled:pointer-events-none";
+
+/**
+ * The secondary variant deliberately sets **no** text or border colour of its own
+ * and derives everything from `currentColor`, so it works unchanged on the light
+ * page, on the mint privacy band, and on the inverted open-source band.
+ *
+ * The alternative — a fixed `text-on-bg` here plus a `text-…` override at the call
+ * site — silently breaks: two same-specificity Tailwind utilities are resolved by
+ * their order in the generated stylesheet, not by the order of the class
+ * attribute, so the override is not guaranteed to win. It lost on the
+ * inverse-surface band and rendered invisible buttons.
+ */
+const variants = {
+  primary: "bg-primary text-on-primary hover:bg-on-primary-container",
+  secondary:
+    "border border-current/30 hover:border-current/60 hover:bg-current/10",
+  text: "text-primary hover:underline underline-offset-4 px-0",
+} as const;
+
+const sizes = {
+  md: "px-5 py-2.5 text-label-lg",
+  lg: "px-6 py-3.5 text-body-lg",
+} as const;
+
+const radius = pill ? "rounded-pill" : "rounded-sm";
+const padding = variant === "text" ? "" : sizes[size];
+
+const externalAttrs = external
+  ? { target: "_blank", rel: "noopener noreferrer" }
+  : {};
+---
+
+<a
+  href={href}
+  class:list={[base, variants[variant], padding, radius, className]}
+  {...externalAttrs}
+  {...rest}
+>
+  {icon && <Icon name={icon} class="size-5 shrink-0" />}
+  <slot />
+  {iconEnd && <Icon name={iconEnd} class="size-5 shrink-0" />}
+</a>

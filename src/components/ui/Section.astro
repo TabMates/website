@@ -1,0 +1,26 @@
+---
+/**
+ * Consistent section rhythm and content width. `bleed` renders a full-width
+ * coloured band (privacy / open-source / CTA) with the inner content still
+ * constrained to the same 1120px measure as every other section.
+ */
+interface Props {
+  id?: string;
+  class?: string;
+  /** Background utility applied to the full-bleed band, e.g. "bg-secondary-container". */
+  bleed?: string;
+  labelledby?: string;
+}
+
+const { id, class: className = "", bleed, labelledby } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledby}
+  class:list={["py-20 sm:py-28", bleed, className]}
+>
+  <div class="mx-auto w-full max-w-[70rem] px-5 sm:px-8">
+    <slot />
+  </div>
+</section>

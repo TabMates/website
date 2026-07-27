@@ -1,0 +1,153 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import {
+  HTML_LANG,
+  LOCALES,
+  canonicalSlug,
+  localizePath,
+  t,
+  type Locale,
+} from "../i18n/utils";
+import { SITE_URL } from "../config";
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** Renders the header without in-page anchor links (legal pages have no sections). */
+  minimalNav?: boolean;
+  /**
+   * Suppresses canonical/hreflang and asks crawlers to skip the page. Used by 404,
+   * where the served path is unknown at build time, so a canonical tag would point
+   * at `/404/` and the hreflang pair would advertise two URLs that do not exist.
+   */
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description,
+  minimalNav = false,
+  noindex = false,
+} = Astro.props;
+const s = t(locale);
+
+const slug = canonicalSlug(Astro.url.pathname);
+const canonical = new URL(localizePath(slug, locale), SITE_URL).href;
+const pageTitle = title ? `${title} — TabMates` : s.meta.title;
+const pageDescription = description ?? s.meta.description;
+const ogImage = new URL("/og-image.png", SITE_URL).href;
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+
+    {
+      /* hreflang for both locales plus x-default, pointing at the same page.
+         Slug translation is handled by localizePath, so this keeps working if
+         the German slugs ever diverge. */
+    }
+    {
+      !noindex &&
+        LOCALES.map((l) => (
+          <link
+            rel="alternate"
+            hreflang={HTML_LANG[l]}
+            href={new URL(localizePath(slug, l), SITE_URL).href}
+          />
+        ))
+    }
+    {
+      !noindex && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(localizePath(slug, "en"), SITE_URL).href}
+        />
+      )
+    }
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    {
+      /* Matches the app's PWA theme_color (manifest.webmanifest:11) so the browser
+         chrome is the same colour as the installed app. */
+    }
+    <meta
+      name="theme-color"
+      content="#b05530"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#201a17"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TabMates" />
+    <meta property="og:locale" content={locale === "de" ? "de_DE" : "en_GB"} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={s.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {
+      /* Theme resolution must run before first paint, or the page flashes light
+         before switching to dark. Inlined and render-blocking on purpose — it is
+         the only script in <head>, and it is ~10 lines. `is:inline` keeps Astro
+         from moving it into a deferred bundle, which would reintroduce the flash. */
+    }
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem("tabmates-theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {
+          /* localStorage blocked (private mode, strict settings) — fall back to
+             the CSS default, which is the light scheme. */
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-dvh bg-bg text-on-bg antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary"
+    >
+      {s.nav.skipToContent}
+    </a>
+
+    <Header locale={locale} minimal={minimalNav} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+  </body>
+</html>

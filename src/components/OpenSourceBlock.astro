@@ -1,0 +1,70 @@
+---
+import Section from "./ui/Section.astro";
+import Button from "./ui/Button.astro";
+import Icon from "./ui/Icon.astro";
+import { t, type Locale } from "../i18n/utils";
+import { APP_REPO_URL, SERVER_REPO_URL, LICENCE_URL } from "../config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+---
+
+{
+  /* Uses inverse-surface rather than a hardcoded #201A17: in dark mode the
+     "dark band" has to become light, or it disappears into the page. */
+}
+<Section
+  id="open-source"
+  labelledby="oss-heading"
+  bleed="bg-inverse-surface text-inverse-on-surface"
+>
+  <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div class="flex flex-col items-start gap-4">
+      <a
+        href={LICENCE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-pill border border-inverse-on-surface/25 px-3 py-1 text-label-lg font-semibold transition-colors hover:bg-inverse-on-surface/10"
+      >
+        <Icon name="shield" class="size-4" />
+        {s.openSource.licence}
+      </a>
+
+      <h2
+        id="oss-heading"
+        class="max-w-[18ch] text-headline-md font-bold text-balance sm:text-display-sm"
+      >
+        {s.openSource.heading}
+      </h2>
+
+      <p class="max-w-[58ch] text-body-lg text-pretty opacity-80">
+        {s.openSource.body}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <Button
+        href={APP_REPO_URL}
+        variant="secondary"
+        pill
+        icon="github"
+        external
+      >
+        {s.openSource.appRepo}
+      </Button>
+      <Button
+        href={SERVER_REPO_URL}
+        variant="secondary"
+        pill
+        icon="github"
+        external
+      >
+        {s.openSource.serverRepo}
+      </Button>
+    </div>
+  </div>
+</Section>
