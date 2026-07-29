@@ -3,13 +3,13 @@ layout: ../layouts/Legal.astro
 locale: en
 title: Privacy policy
 description: What personal data the TabMates app and this website handle, why, and what choices you have.
-lastUpdated: 2026-07-27
+lastUpdated: 2026-07-29
 ---
 
 We are the developers of **TabMates**, an app for splitting shared expenses with
 friends, flatmates and travel groups. This policy explains what personal data the
-app handles, why, and what choices you have. Section 12 covers this website
-(`tabmates.de`) specifically.
+app handles, why, and what choices you have. Sections 12 and 13 cover this
+website (`tabmates.de`) and the web app (`app.tabmates.de`) specifically.
 
 Unlike a purely offline app, TabMates uses a backend server so that the people in
 a group can share groups and expenses and stay in sync across their devices. That
@@ -92,15 +92,25 @@ providers ("sub-processors"):
 
 - **Firebase Cloud Messaging (Google)** — delivers push notifications. Google
   receives your device push token and the notification payload. Firebase
-  **Analytics is explicitly disabled** in the app. See
+  **Analytics is explicitly disabled** in the app. In the web app, the Firebase
+  code itself is also loaded from Google's servers on every page load; see
+  Section 13. See
   [Google's privacy policy](https://policies.google.com/privacy).
 - **Infomaniak** — email delivery provider that sends transactional emails
   (verification and password reset). The provider receives the recipient email
   address and message content needed to deliver the email. Infomaniak is based in
   Switzerland. See
   [Infomaniak's privacy policy](https://www.infomaniak.com/en/legal/privacy-policy).
-- **Hosting** — the TabMates backend runs on first-party servers located in the
-  **European Union (Germany)**.
+- **Cloudflare** — the web app uses **Turnstile**, an invisible bot check, on the
+  sign-up, sign-in and password-reset screens. Cloudflare receives your IP
+  address, user agent and technical browser signals in order to tell real people
+  from automated abuse. This applies to the web app only; see Section 13. See
+  [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+- **Hosting** — the TabMates backend, where your account and your groups and
+  expenses are stored, runs on first-party servers located in the **European
+  Union (Germany)**. The web app and this website are separate: they are static
+  program and page files served by **GitHub Pages**, and no account data passes
+  through them. See Sections 12 and 13.
 - **App stores / Google Play in-app updates** — if you installed the app from
   Google Play or another store, that store collects data such as your account
   info and download history under its own privacy policy. On Android, the in-app
@@ -108,7 +118,7 @@ providers ("sub-processors"):
   [Google Play](https://policies.google.com/privacy).
 - **GitHub** — if you interact with the project's source code or issues on
   GitHub, GitHub's own privacy practices apply to your activity there. GitHub
-  also hosts this website; see Section 12.
+  also hosts this website and the web app; see Sections 12 and 13.
 
 ## 5. Data Storage and Security
 
@@ -117,6 +127,10 @@ providers ("sub-processors"):
 - **On your device:** authentication tokens are kept in the operating system's
   secure storage (Android Keystore / iOS Keychain). Your groups and expenses are
   also cached locally so the app works offline.
+- **In the browser:** the web app has no operating-system keystore available to
+  it, so it keeps your session in encrypted browser storage instead, and your
+  offline copy of your groups and expenses in a local browser database. Section
+  13 describes exactly what is stored and how to clear it.
 - **On the server:** your data is stored on servers in the EU; passwords are
   stored hashed and salted.
 - We recommend enabling your device's built-in lock screen (PIN, fingerprint or
@@ -159,8 +173,17 @@ please contact us so we can delete it.
 
 ## 9. International Users
 
-The TabMates backend and your data are hosted in the European Union (Germany). If
-you use the app from outside the EU, your data is processed on these EU servers.
+The TabMates backend is hosted in the European Union (Germany), and your account,
+groups and expenses are stored there. If you use the app from outside the EU,
+that data is still processed on these EU servers.
+
+Some of the providers listed in Section 4 are based outside the EU. Transfers to
+Google (Firebase Cloud Messaging) and Cloudflare (Turnstile) in the United
+States, and to GitHub, Inc. as the host of the web app and this website, take
+place on the basis of the EU–US Data Privacy Framework and, where applicable, the
+European Commission's Standard Contractual Clauses (Art. 45 and Art. 46 GDPR).
+Infomaniak is based in Switzerland, for which the European Commission has issued
+an adequacy decision.
 
 ## 10. Changes to This Policy
 
@@ -178,8 +201,9 @@ details are listed in the [imprint](/imprint/).
 ## 12. This Website
 
 This section applies to `tabmates.de`, the promotional website you are reading
-now. It is separate from the TabMates app and from the web app at
-`app.tabmates.de`.
+now. It is a separate thing from the TabMates app and from the web app at
+`app.tabmates.de` — the web app is covered in Section 13, and its privacy
+profile is not the same as this site's.
 
 - **No cookies.** This site sets no cookies of any kind. The only thing stored in
   your browser is your light/dark theme preference, held in `localStorage` on your
@@ -197,3 +221,66 @@ now. It is separate from the TabMates app and from the web app at
   [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 - **Outbound links.** Links to the web app, Google Play, and GitHub take you to
   services with their own privacy policies, as described in Section 4.
+
+## 13. The Web App
+
+This section applies to the browser version of TabMates at `app.tabmates.de`,
+which you can also install as an app on your device. It is the same TabMates
+service as the mobile app — Sections 1 to 11 apply to it in full — but running in
+a browser involves a few things the mobile app does not.
+
+**Hosting.** The web app is a set of static files — the program itself — hosted
+by **GitHub Pages** (GitHub, Inc.). As the hosting provider, GitHub processes
+standard server-log data, including your IP address, the requested file, and your
+user agent, in order to deliver those files and protect the service from abuse
+(Art. 6(1)(f) GDPR, legitimate interest in a secure and functional service). See
+the
+[GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+Only the program is served this way. **Your account, groups and expenses do not
+pass through GitHub.** Once the web app has loaded, it talks directly to the
+TabMates backend in Germany over encrypted HTTPS and WSS connections, exactly as
+the mobile app does.
+
+**Third-party requests.** Unlike the promotional site at `tabmates.de`, the web
+app does contact a small number of third parties in order to work:
+
+- **Google (`www.gstatic.com`)** — the web app loads the Firebase JavaScript code
+  from Google's servers on every page load, so that push notifications are
+  available. Google receives your IP address and user agent as part of that
+  request. Firebase's automatic data collection is explicitly switched off.
+- **Firebase Cloud Messaging (Google)** — if, and only if, you turn notifications
+  on, that code contacts `firebaseinstallations.googleapis.com` and
+  `fcmregistrations.googleapis.com` to create a browser installation identifier
+  and a web push token. This is the browser equivalent of the push token
+  described in Section 1.
+- **Cloudflare Turnstile (`challenges.cloudflare.com`)** — an invisible bot check
+  on the sign-up, sign-in and password-reset screens. Cloudflare receives your IP
+  address, user agent and technical browser signals in order to tell real people
+  from automated abuse of those screens (Art. 6(1)(f) GDPR, legitimate interest
+  in protecting accounts). Turnstile is a bot check, not analytics or
+  advertising, and is not used to track you across websites.
+
+There are no analytics scripts, tag managers, advertising pixels or third-party
+sign-in providers in the web app.
+
+**What the web app stores in your browser.** The web app sets **no cookies**.
+Everything below is stored on your own device, is needed for the app to work, and
+is not transmitted anywhere except as already described in this policy:
+
+- **Your session** — your email address, username, user ID and login tokens, held
+  encrypted in `localStorage` so that you stay signed in between visits.
+- **Your settings** — theme, language, notification preference, and markers
+  recording how far your device has synchronised, held in `localStorage`.
+- **An offline copy of your data** — your groups, your expenses, the usernames of
+  the other members, and the activity history, held in a local database in your
+  browser's Origin Private File System, so that the web app works offline just
+  like the mobile app.
+- **The program files** — cached by a service worker so the app still opens
+  without a connection.
+
+**Clearing it.** Signing out removes your session and your local copy of your
+data. Clearing this site's data in your browser settings removes everything
+listed above. Both only affect the device you are using — to delete your account
+and the data held on the server, use **Profile → Delete account** as described in
+Section 6.

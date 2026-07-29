@@ -172,7 +172,7 @@ export const de: Strings = {
       },
       {
         q: "Was passiert mit meinen Daten?",
-        a: "Sie bleiben auf eurem Gerät und auf unseren Servern in der EU, und gehen sonst nirgendwohin. Es gibt keine Analyse-Tools, keine Werbenetzwerke und keine Drittanbieter-Anmeldung. Alle Details stehen in der Datenschutzerklärung.",
+        a: "Eure Gruppen und Ausgaben bleiben auf eurem Gerät und auf unseren Servern in der EU. Es gibt keine Analyse-Tools, keine Werbenetzwerke und keine Drittanbieter-Anmeldung. Alle Details — auch zu den wenigen Anbietern, die die App für Push-Benachrichtigungen, E-Mails und Bot-Schutz braucht — stehen in der Datenschutzerklärung.",
       },
       {
         q: "Gibt es eine iPhone-Version?",
