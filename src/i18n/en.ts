@@ -172,7 +172,7 @@ export const en = {
       },
       {
         q: "What happens to my data?",
-        a: "It stays on your device and on our servers in the EU, and goes nowhere else. There are no analytics, no ad networks and no third-party sign-in. The full detail is in the privacy policy.",
+        a: "Your groups and expenses stay on your device and on our servers in the EU. There are no analytics, no ad networks and no third-party sign-in. The full detail — including the handful of providers the app needs for push notifications, email and bot protection — is in the privacy policy.",
       },
       {
         q: "Is there an iPhone version?",

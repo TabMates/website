@@ -3,14 +3,14 @@ layout: ../../layouts/Legal.astro
 locale: de
 title: Datenschutzerklärung
 description: Welche personenbezogenen Daten die TabMates-App und diese Website verarbeiten, warum, und welche Rechte Sie haben.
-lastUpdated: 2026-07-27
+lastUpdated: 2026-07-29
 ---
 
 Wir sind die Entwickler von **TabMates**, einer App zum Teilen gemeinsamer Ausgaben
 mit Freundinnen und Freunden, Mitbewohnenden und Reisegruppen. Diese Erklärung
 beschreibt, welche personenbezogenen Daten die App verarbeitet, warum, und welche
-Wahlmöglichkeiten Sie haben. Abschnitt 12 behandelt speziell diese Website
-(`tabmates.de`).
+Wahlmöglichkeiten Sie haben. Die Abschnitte 12 und 13 behandeln speziell diese
+Website (`tabmates.de`) und die Web-App (`app.tabmates.de`).
 
 Anders als eine rein offline arbeitende App nutzt TabMates einen Backend-Server,
 damit die Mitglieder einer Gruppe Gruppen und Ausgaben teilen und geräteübergreifend
@@ -98,15 +98,28 @@ Zahl von Anbietern („Auftragsverarbeiter") zurück:
 
 - **Firebase Cloud Messaging (Google)** — stellt Push-Benachrichtigungen zu. Google
   erhält Ihr Geräte-Push-Token und den Inhalt der Benachrichtigung. Firebase
-  **Analytics ist in der App ausdrücklich deaktiviert**. Siehe die
+  **Analytics ist in der App ausdrücklich deaktiviert**. In der Web-App wird der
+  Firebase-Code zusätzlich bei jedem Seitenaufruf von Googles Servern geladen;
+  siehe Abschnitt 13. Siehe die
   [Datenschutzerklärung von Google](https://policies.google.com/privacy).
 - **Infomaniak** — E-Mail-Dienstleister für transaktionale E-Mails (Verifizierung
   und Passwort-Zurücksetzung). Der Anbieter erhält die Empfängeradresse und den zur
   Zustellung nötigen Nachrichteninhalt. Infomaniak hat seinen Sitz in der Schweiz.
   Siehe die
   [Datenschutzerklärung von Infomaniak](https://www.infomaniak.com/de/legal/datenschutzerklaerung).
-- **Hosting** — das TabMates-Backend läuft auf eigenen Servern in der
-  **Europäischen Union (Deutschland)**.
+- **Cloudflare** — die Web-App nutzt **Turnstile**, eine unsichtbare
+  Bot-Erkennung, auf den Seiten für Registrierung, Anmeldung und
+  Passwort-Zurücksetzung. Cloudflare erhält Ihre IP-Adresse, Ihren User-Agent und
+  technische Browser-Signale, um echte Personen von automatisiertem Missbrauch zu
+  unterscheiden. Dies betrifft ausschließlich die Web-App; siehe Abschnitt 13.
+  Siehe die
+  [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/de-de/privacypolicy/).
+- **Hosting** — das TabMates-Backend, auf dem Ihr Konto sowie Ihre Gruppen und
+  Ausgaben gespeichert sind, läuft auf eigenen Servern in der **Europäischen
+  Union (Deutschland)**. Die Web-App und diese Website sind davon getrennt: Sie
+  bestehen aus statischen Programm- und Seitendateien, die über **GitHub Pages**
+  ausgeliefert werden; Kontodaten laufen nicht über sie. Siehe die Abschnitte 12
+  und 13.
 - **App-Stores / Google-Play-In-App-Updates** — wenn Sie die App über Google Play
   oder einen anderen Store installiert haben, erhebt dieser Store Daten wie Ihre
   Kontoinformationen und Ihren Download-Verlauf nach seiner eigenen
@@ -115,7 +128,7 @@ Zahl von Anbietern („Auftragsverarbeiter") zurück:
   [Google Play](https://policies.google.com/privacy).
 - **GitHub** — wenn Sie mit dem Quellcode oder den Issues des Projekts auf GitHub
   interagieren, gelten dort die Datenschutzpraktiken von GitHub. GitHub hostet
-  außerdem diese Website; siehe Abschnitt 12.
+  außerdem diese Website und die Web-App; siehe die Abschnitte 12 und 13.
 
 ## 5. Speicherung und Sicherheit
 
@@ -124,6 +137,10 @@ Zahl von Anbietern („Auftragsverarbeiter") zurück:
 - **Auf Ihrem Gerät:** Authentifizierungs-Token liegen im sicheren Speicher des
   Betriebssystems (Android Keystore / iOS Keychain). Ihre Gruppen und Ausgaben
   werden zusätzlich lokal zwischengespeichert, damit die App offline funktioniert.
+- **Im Browser:** der Web-App steht kein Schlüsselspeicher des Betriebssystems zur
+  Verfügung. Sie hält Ihre Sitzung daher in verschlüsseltem Browser-Speicher und
+  Ihre Offline-Kopie der Gruppen und Ausgaben in einer lokalen Browser-Datenbank.
+  Abschnitt 13 beschreibt genau, was gespeichert wird und wie Sie es löschen.
 - **Auf dem Server:** Ihre Daten liegen auf Servern in der EU; Passwörter werden
   gehasht und gesalzen gespeichert.
 - Wir empfehlen, die Bildschirmsperre Ihres Geräts (PIN, Fingerabdruck oder
@@ -174,9 +191,18 @@ löschen können.
 
 ## 9. Internationale Nutzung
 
-Das TabMates-Backend und Ihre Daten werden in der Europäischen Union (Deutschland)
-gehostet. Wenn Sie die App von außerhalb der EU nutzen, werden Ihre Daten auf diesen
-EU-Servern verarbeitet.
+Das TabMates-Backend wird in der Europäischen Union (Deutschland) gehostet; dort
+sind Ihr Konto sowie Ihre Gruppen und Ausgaben gespeichert. Wenn Sie die App von
+außerhalb der EU nutzen, werden diese Daten weiterhin auf den EU-Servern
+verarbeitet.
+
+Einige der in Abschnitt 4 genannten Anbieter haben ihren Sitz außerhalb der EU.
+Übermittlungen an Google (Firebase Cloud Messaging) und Cloudflare (Turnstile) in
+den USA sowie an GitHub, Inc. als Hoster der Web-App und dieser Website erfolgen
+auf Grundlage des EU-US Data Privacy Framework und, soweit einschlägig, der
+Standardvertragsklauseln der Europäischen Kommission (Art. 45 und Art. 46 DSGVO).
+Infomaniak hat seinen Sitz in der Schweiz, für die ein Angemessenheitsbeschluss
+der Europäischen Kommission vorliegt.
 
 ## 10. Änderungen dieser Erklärung
 
@@ -196,7 +222,8 @@ Kontaktdaten finden Sie im [Impressum](/de/imprint/).
 
 Dieser Abschnitt gilt für `tabmates.de`, die Informations-Website, die Sie gerade
 lesen. Sie ist von der TabMates-App und von der Web-App unter `app.tabmates.de`
-getrennt zu betrachten.
+getrennt zu betrachten — die Web-App behandelt Abschnitt 13, und ihr
+Datenschutzprofil unterscheidet sich von dem dieser Website.
 
 - **Keine Cookies.** Diese Website setzt keinerlei Cookies. Das Einzige, was in
   Ihrem Browser gespeichert wird, ist Ihre Einstellung für helles oder dunkles
@@ -214,3 +241,71 @@ getrennt zu betrachten.
   [GitHub-Datenschutzerklärung](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 - **Ausgehende Links.** Links zur Web-App, zu Google Play und zu GitHub führen zu
   Diensten mit eigenen Datenschutzerklärungen, wie in Abschnitt 4 beschrieben.
+
+## 13. Die Web-App
+
+Dieser Abschnitt gilt für die Browser-Version von TabMates unter
+`app.tabmates.de`, die Sie auch als App auf Ihrem Gerät installieren können. Es
+handelt sich um denselben TabMates-Dienst wie bei der mobilen App — die
+Abschnitte 1 bis 11 gelten vollständig —, doch der Betrieb im Browser bringt
+einige Besonderheiten mit sich, die es bei der mobilen App nicht gibt.
+
+**Hosting.** Die Web-App besteht aus statischen Dateien — dem Programm selbst —,
+die von **GitHub Pages** (GitHub, Inc.) gehostet werden. Als Hosting-Anbieter
+verarbeitet GitHub übliche Server-Log-Daten, darunter Ihre IP-Adresse, die
+angeforderte Datei und Ihren User-Agent, um diese Dateien auszuliefern und den
+Dienst vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes
+Interesse an einem sicheren und funktionsfähigen Dienst). Siehe die
+[GitHub-Datenschutzerklärung](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+Auf diesem Weg wird ausschließlich das Programm ausgeliefert. **Ihr Konto, Ihre
+Gruppen und Ihre Ausgaben laufen nicht über GitHub.** Sobald die Web-App geladen
+ist, kommuniziert sie direkt mit dem TabMates-Backend in Deutschland über
+verschlüsselte HTTPS- und WSS-Verbindungen — genau wie die mobile App.
+
+**Anfragen an Dritte.** Anders als die Informations-Website unter `tabmates.de`
+kontaktiert die Web-App für ihren Betrieb eine kleine Zahl von Dritten:
+
+- **Google (`www.gstatic.com`)** — die Web-App lädt den Firebase-JavaScript-Code
+  bei jedem Seitenaufruf von Googles Servern, damit Push-Benachrichtigungen zur
+  Verfügung stehen. Google erhält dabei Ihre IP-Adresse und Ihren User-Agent. Die
+  automatische Datenerhebung von Firebase ist ausdrücklich abgeschaltet.
+- **Firebase Cloud Messaging (Google)** — nur wenn Sie Benachrichtigungen
+  aktivieren, kontaktiert dieser Code `firebaseinstallations.googleapis.com` und
+  `fcmregistrations.googleapis.com`, um eine Browser-Installationskennung und ein
+  Web-Push-Token zu erzeugen. Das ist das Browser-Äquivalent des in Abschnitt 1
+  beschriebenen Push-Tokens.
+- **Cloudflare Turnstile (`challenges.cloudflare.com`)** — eine unsichtbare
+  Bot-Erkennung auf den Seiten für Registrierung, Anmeldung und
+  Passwort-Zurücksetzung. Cloudflare erhält Ihre IP-Adresse, Ihren User-Agent und
+  technische Browser-Signale, um echte Personen von automatisiertem Missbrauch
+  dieser Seiten zu unterscheiden (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes
+  Interesse am Schutz der Konten). Turnstile ist eine Bot-Erkennung, keine
+  Analyse und keine Werbung, und wird nicht zur website-übergreifenden
+  Nachverfolgung eingesetzt.
+
+Die Web-App enthält keine Analyse-Skripte, keine Tag-Manager, keine Werbe-Pixel
+und keine Anmeldedienste Dritter.
+
+**Was die Web-App in Ihrem Browser speichert.** Die Web-App setzt **keine
+Cookies**. Alles Folgende wird auf Ihrem eigenen Gerät gespeichert, ist für den
+Betrieb der App erforderlich und wird nicht übertragen, außer wie in dieser
+Erklärung bereits beschrieben:
+
+- **Ihre Sitzung** — Ihre E-Mail-Adresse, Ihr Benutzername, Ihre Benutzer-ID und
+  Ihre Anmelde-Token, verschlüsselt im `localStorage`, damit Sie zwischen
+  Besuchen angemeldet bleiben.
+- **Ihre Einstellungen** — Design, Sprache, Benachrichtigungseinstellung sowie
+  Marker zum Synchronisationsstand Ihres Geräts, im `localStorage`.
+- **Eine Offline-Kopie Ihrer Daten** — Ihre Gruppen, Ihre Ausgaben, die
+  Benutzernamen der übrigen Mitglieder und der Aktivitätsverlauf, in einer
+  lokalen Datenbank im Origin Private File System Ihres Browsers, damit die
+  Web-App offline ebenso funktioniert wie die mobile App.
+- **Die Programmdateien** — von einem Service Worker zwischengespeichert, damit
+  sich die App auch ohne Verbindung öffnen lässt.
+
+**Löschen.** Beim Abmelden werden Ihre Sitzung und Ihre lokale Datenkopie
+entfernt. Das Löschen der Website-Daten in Ihren Browser-Einstellungen entfernt
+alles oben Genannte. Beides betrifft nur das gerade genutzte Gerät — um Ihr Konto
+und die auf dem Server gespeicherten Daten zu löschen, nutzen Sie **Profil →
+Konto löschen** wie in Abschnitt 6 beschrieben.
