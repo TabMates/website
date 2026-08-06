@@ -13,5 +13,8 @@ export const ANDROID_PACKAGE = "de.tabmates.androidapp";
 
 export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
 
+/** Imprint contact address, forwarded by the c/o service. Shown on the legal pages. */
+export const CONTACT_EMAIL = "tabmates@mail.online-impressum.de";
+
 /** Shown on the legal pages. Update when the policy text changes. */
 export const PRIVACY_LAST_UPDATED = "2026-07-27";
