@@ -45,7 +45,7 @@ export const de: Strings = {
 
   features: {
     heading: "Alles, was geteilte Ausgaben brauchen",
-    sub: "Gebaut für den realen Alltag: Die halbe Gruppe zahlt, niemand schreibt mit, und eine Person ist immer gerade im Ausland.",
+    sub: "Echte Gruppen sind chaotisch: Eine Person legt das Hotel aus, eine andere kauft ein — und die Hälfte der Belege landet nie auf einer Liste.",
     items: [
       {
         title: "Cleverer Ausgleich",
@@ -89,8 +89,8 @@ export const de: Strings = {
         alt: "Die Transaktionsliste einer Gruppe mit Einträgen für Flüge, Unterkunft und Abendessen, darüber Karten für die eigene Auslage und die Gesamtausgaben",
       },
       {
-        title: "Vier Felder, fertig",
-        body: "Betrag, Beschreibung, Zahler und Aufteilung. Mehr fragt die App nicht.",
+        title: "Einfach — und mehr, wenn nötig",
+        body: "Drei Felder ausfüllen, fertig. Am vierten drehen, und dieselbe Ausgabe teilt sich nach Betrag, Prozent oder Anteilen.",
         alt: "Das Formular für einen neuen Eintrag mit Betrag, Beschreibung, Zahler und Aufteilung",
       },
       {
@@ -136,8 +136,8 @@ export const de: Strings = {
         body: "Das Backend läuft auf Servern in der EU, betrieben von uns. Eure Ausgaben liegen in keinem fremden Data Warehouse.",
       },
       {
-        title: "Drei Berechtigungen",
-        body: "Internet, Benachrichtigungen und die Prüfung, ob ihr online seid. Keine Kontakte, kein Standort, keine Kamera, keine Dateien.",
+        title: "Sofort wieder löschbar",
+        body: "Konto direkt in der App löschen — sofort weg, ohne Mail an den Support und ohne Wartefrist.",
       },
     ],
     link: "Vollständige Datenschutzerklärung lesen",

@@ -45,7 +45,7 @@ export const en = {
 
   features: {
     heading: "Everything a shared tab needs",
-    sub: "Built for the messy reality of splitting costs — half the group pays, nobody writes it down, and somebody is always abroad.",
+    sub: "Real groups are messy: one person fronts the hotel, someone else buys the groceries, and half the receipts never make it onto a list.",
     items: [
       {
         title: "Smart settle-up",
@@ -89,8 +89,8 @@ export const en = {
         alt: "A group's transaction list with flights, accommodation and dinner entries, above cards for the amount you lent and the total spent",
       },
       {
-        title: "Four fields, done",
-        body: "Amount, description, who paid and how to split it. That's the whole form.",
+        title: "Simple unless you need more",
+        body: "Fill three fields and you're done. Change the fourth and the same expense splits by amount, percentage or shares.",
         alt: "The new-entry form with an amount, a description, who paid and how the expense is split",
       },
       {
@@ -136,8 +136,8 @@ export const en = {
         body: "The backend runs on servers in the EU, operated by us. Your expenses aren't sitting in someone else's data warehouse.",
       },
       {
-        title: "Three permissions",
-        body: "Internet, notifications, and checking whether you're online. No contacts, no location, no camera, no files.",
+        title: "Delete it all, instantly",
+        body: "Delete your account from inside the app and it's gone right away — no email to support, no waiting period.",
       },
     ],
     link: "Read the full privacy policy",
