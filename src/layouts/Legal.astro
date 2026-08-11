@@ -1,7 +1,7 @@
 ---
 import Base from "./Base.astro";
 import Icon from "../components/ui/Icon.astro";
-import { localizePath, t, type Locale } from "../i18n/utils";
+import { LOCALE_META, localizePath, t, type Locale } from "../i18n/utils";
 
 /**
  * Layout for the MDX legal pages. Astro passes `frontmatter` and `headings`
@@ -30,7 +30,7 @@ const s = t(locale);
 const toc = headings.filter((h) => h.depth === 2);
 
 const formattedDate = lastUpdated
-  ? new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", {
+  ? new Intl.DateTimeFormat(LOCALE_META[locale].intl, {
       day: "numeric",
       month: "long",
       year: "numeric",

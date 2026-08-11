@@ -3,10 +3,12 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import {
-  HTML_LANG,
+  DEFAULT_LOCALE,
   LOCALES,
+  LOCALE_META,
   canonicalSlug,
   localizePath,
+  redirectTargets,
   t,
   type Locale,
 } from "../i18n/utils";
@@ -43,10 +45,34 @@ const canonical = new URL(localizePath(slug, locale), SITE_URL).href;
 const pageTitle = title ? `${title} — TabMates` : s.meta.title;
 const pageDescription = description ?? s.meta.description;
 const ogImage = new URL("/og-image.png", SITE_URL).href;
+
+/**
+ * Everything the browser-language redirect needs, or null if it must not fire on
+ * this page. Only default-locale URLs redirect: the unprefixed URL is the "no
+ * language stated" one, while every prefixed URL is an explicit choice that stays
+ * put — which also makes a redirect loop impossible. `noLangSwitch` means the page
+ * has no counterpart in any other locale, so there is nothing to redirect to — the
+ * same reason the switch itself is hidden. `noindex` covers pages whose served path
+ * is unknown at build time, where the targets would be guesses; today both flags
+ * meet on 404, but either alone must already suppress the redirect.
+ *
+ * Targets are resolved at build time through localizePath, so translated slugs and
+ * additional languages both land here without touching the script below.
+ */
+const langRedirect =
+  locale === DEFAULT_LOCALE && !noindex && !noLangSwitch
+    ? {
+        current: {
+          code: locale,
+          tag: LOCALE_META[locale].html.toLowerCase(),
+        },
+        targets: redirectTargets(Astro.url.pathname, locale),
+      }
+    : null;
 ---
 
 <!doctype html>
-<html lang={HTML_LANG[locale]} class="scroll-smooth">
+<html lang={LOCALE_META[locale].html} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,7 +91,7 @@ const ogImage = new URL("/og-image.png", SITE_URL).href;
         LOCALES.map((l) => (
           <link
             rel="alternate"
-            hreflang={HTML_LANG[l]}
+            hreflang={LOCALE_META[l].html}
             href={new URL(localizePath(slug, l), SITE_URL).href}
           />
         ))
@@ -75,7 +101,7 @@ const ogImage = new URL("/og-image.png", SITE_URL).href;
         <link
           rel="alternate"
           hreflang="x-default"
-          href={new URL(localizePath(slug, "en"), SITE_URL).href}
+          href={new URL(localizePath(slug, DEFAULT_LOCALE), SITE_URL).href}
         />
       )
     }
@@ -104,7 +130,7 @@ const ogImage = new URL("/og-image.png", SITE_URL).href;
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TabMates" />
-    <meta property="og:locale" content={locale === "de" ? "de_DE" : "en_GB"} />
+    <meta property="og:locale" content={LOCALE_META[locale].og} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
@@ -132,6 +158,69 @@ const ogImage = new URL("/og-image.png", SITE_URL).href;
         } catch (e) {
           /* localStorage blocked (private mode, strict settings) — fall back to
              the CSS default, which is the light scheme. */
+        }
+      })();
+    </script>
+
+    {
+      /* Browser-language detection. GitHub Pages serves static files, so there is
+         no Accept-Language to branch on server-side and this is the only place the
+         redirect can happen. Render-blocking for the same reason as the theme script
+         above: deferring it means a visible frame of English first.
+
+         Rendered on every page rather than behind a template conditional — a script
+         inside an Astro expression has its body parsed as JSX, and this one is mostly
+         braces. `langRedirect` is null wherever the redirect must not fire, and the
+         first line then makes this a no-op. */
+    }
+    <script is:inline define:vars={{ langRedirect }}>
+      (function () {
+        if (!langRedirect) return;
+        var current = langRedirect.current;
+        var targets = langRedirect.targets;
+
+        function go(url) {
+          location.replace(url + location.search + location.hash);
+        }
+
+        var stored = null;
+        try {
+          stored = localStorage.getItem("tabmates-lang");
+        } catch (e) {
+          /* Storage blocked — fall through to browser detection. */
+        }
+        if (stored) {
+          // An explicit choice from the language switch outranks the browser.
+          if (stored === current.code) return;
+          for (var s = 0; s < targets.length; s++) {
+            if (targets[s].code === stored) return go(targets[s].url);
+          }
+          /* Unknown value (stale locale, hand-edited storage) — ignore it. */
+        }
+
+        var wanted =
+          navigator.languages && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language || ""];
+
+        // First entry that matches *any* locale decides, so ["en-GB", "de-DE"]
+        // stays English. Within one entry the full tag is tried before the base
+        // subtag, so pt-BR beats a plain pt if both are ever declared.
+        for (var i = 0; i < wanted.length; i++) {
+          var tag = String(wanted[i]).toLowerCase();
+          var base = tag.split("-")[0];
+          var j;
+
+          if (tag === current.tag) return;
+          for (j = 0; j < targets.length; j++) {
+            if (tag === targets[j].tag) return go(targets[j].url);
+          }
+
+          if (base === current.tag.split("-")[0]) return;
+          for (j = 0; j < targets.length; j++) {
+            if (base === targets[j].tag.split("-")[0])
+              return go(targets[j].url);
+          }
         }
       })();
     </script>

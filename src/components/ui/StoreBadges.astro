@@ -27,7 +27,18 @@ interface Props {
 const { locale, align = "start", showApk = true } = Astro.props;
 const s = t(locale);
 
-const playBadge = locale === "de" ? playBadgeDe : playBadgeEn;
+/**
+ * Google publishes the badge per language and each one is vendored by hand, so a
+ * newly added locale has no artwork until someone downloads it. Falling back to the
+ * unmodified English badge is the only option the brand rules allow — never a
+ * recoloured, stretched or self-translated one.
+ */
+const PLAY_BADGES: Partial<Record<Locale, ImageMetadata>> = {
+  en: playBadgeEn,
+  de: playBadgeDe,
+};
+
+const playBadge = PLAY_BADGES[locale] ?? playBadgeEn;
 
 // The source is 646x250, of which the black badge occupies ~82% of the height.
 // 164px wide renders the visible badge at ~52px — matching the height of the

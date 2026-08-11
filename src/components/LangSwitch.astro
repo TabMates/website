@@ -1,9 +1,10 @@
 ---
+import Icon from "./ui/Icon.astro";
 import {
+  LOCALE_META,
   alternatePath,
-  otherLocale,
+  otherLocales,
   t,
-  HTML_LANG,
   type Locale,
 } from "../i18n/utils";
 
@@ -13,23 +14,113 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = t(locale);
-const target = otherLocale(locale);
-const href = alternatePath(Astro.url.pathname, target);
+
+const targets = otherLocales(locale).map((code) => ({
+  code,
+  meta: LOCALE_META[code],
+  href: alternatePath(Astro.url.pathname, code),
+}));
+
+const chip =
+  "inline-flex items-center rounded-pill px-3 py-2 text-label-lg font-semibold text-on-surface-variant uppercase transition-colors hover:bg-surface-variant hover:text-on-bg";
 ---
 
 {
-  /* A link, not a <select>: it is one alternative, it works without JS, and it
-     tells crawlers the two pages are translations of each other. `hreflang` and
-     `lang` are set to the *target* language so a screen reader announces
-     "Auf Deutsch ansehen" with German pronunciation. */
+  /* With one alternative this is a link, not a <select>: it works without JS, and
+     it tells crawlers the two pages are translations of each other. `hreflang` and
+     `lang` are set to the *target* language so a screen reader announces the label
+     with that language's pronunciation.
+
+     From two alternatives on it becomes a <details> disclosure, which keeps both
+     properties — no JS needed to open it, keyboard-operable for free — while the
+     items stay ordinary translated links. */
 }
-<a
-  href={href}
-  hreflang={HTML_LANG[target]}
-  lang={HTML_LANG[target]}
-  class="inline-flex items-center rounded-pill px-3 py-2 text-label-lg font-semibold text-on-surface-variant uppercase transition-colors hover:bg-surface-variant hover:text-on-bg"
-  title={s.lang.switchTo}
->
-  <span aria-hidden="true">{target}</span>
-  <span class="sr-only">{s.lang.switchTo}</span>
-</a>
+{
+  targets.length === 1 && (
+    <a
+      href={targets[0]!.href}
+      hreflang={targets[0]!.meta.html}
+      lang={targets[0]!.meta.html}
+      data-lang-switch={targets[0]!.code}
+      class={chip}
+      title={`${s.lang.switchTo}: ${targets[0]!.meta.name}`}
+    >
+      <span aria-hidden="true">{targets[0]!.code}</span>
+      <span class="sr-only">{targets[0]!.meta.name}</span>
+    </a>
+  )
+}
+
+{
+  targets.length > 1 && (
+    <details class="relative" data-lang-menu>
+      <summary
+        class={`${chip} cursor-pointer list-none gap-1 [&::-webkit-details-marker]:hidden`}
+        title={s.lang.switchTo}
+      >
+        <span aria-hidden="true">{locale}</span>
+        <span class="sr-only">{s.lang.label}</span>
+        <Icon name="chevron-down" class="size-4" />
+      </summary>
+
+      <ul class="absolute end-0 z-50 mt-1 min-w-40 rounded-md border border-outline-variant bg-surface py-1 shadow-lg">
+        {targets.map((target) => (
+          <li>
+            <a
+              href={target.href}
+              hreflang={target.meta.html}
+              lang={target.meta.html}
+              data-lang-switch={target.code}
+              class="block px-4 py-2 text-body-md text-on-surface-variant transition-colors hover:bg-surface-variant hover:text-on-bg"
+            >
+              {target.meta.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+{
+  /* Using the switch is an explicit choice, and it outranks the browser-language
+     redirect in Base.astro from here on. Without this the redirect would be a trap:
+     a German browser asking for English would be bounced back on every visit.
+
+     The second half only matters for the disclosure variant: <details> has no
+     light-dismiss of its own, so Escape and an outside click close it. */
+}
+<script is:inline>
+  (function () {
+    document.querySelectorAll("[data-lang-switch]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        try {
+          localStorage.setItem("tabmates-lang", link.dataset.langSwitch);
+        } catch (e) {
+          /* Storage unavailable — the link still navigates. */
+        }
+      });
+    });
+
+    const menus = document.querySelectorAll("[data-lang-menu]");
+    if (!menus.length) return;
+
+    function closeAll(except) {
+      menus.forEach(function (menu) {
+        if (menu !== except) menu.open = false;
+      });
+    }
+
+    document.addEventListener("click", function (event) {
+      const target = event.target;
+      closeAll(
+        target && target.closest ? target.closest("[data-lang-menu]") : null,
+      );
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      closeAll(null);
+    });
+  })();
+</script>
