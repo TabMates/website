@@ -46,7 +46,9 @@ src/
 │  ├─ Landing.astro                 composes the whole landing page
 │  ├─ Hero / FeatureGrid / ... one file per section
 │  └─ ui/                           Button, Card-ish primitives, Icon, PhoneFrame
-├─ i18n/{en,de,utils}.ts            all user-facing copy
+├─ i18n/{en,de}.ts                  all user-facing copy
+├─ i18n/locales.ts                  the locale table — add a language here
+├─ i18n/utils.ts                    locale-aware paths, hreflang, copy lookup
 ├─ integrations/placeholder-check.ts  fails the deploy on unfilled TODOs
 ├─ layouts/{Base,Legal}.astro
 ├─ pages/
@@ -98,6 +100,34 @@ German pages currently reuse the English slugs (`/privacy` ↔ `/de/privacy`). T
 switch to translated slugs like `/de/datenschutz`, fill in `LOCALIZED_SLUGS` in
 `src/i18n/utils.ts` and rename the page files — the header language switch and the
 `hreflang` tags both already route through that map.
+
+## Adding a language
+
+Nothing outside this list is language-aware: `<html lang>`, `hreflang`, `og:locale`,
+date formatting, the sitemap, the language switch and the browser-language redirect
+are all derived from the locale table.
+
+1. **`src/i18n/locales.ts`** — add the code to `LOCALES` and an entry to
+   `LOCALE_META` (`html` tag, `og:locale`, `Intl` tag, and the endonym shown in the
+   switch). `astro.config.ts` reads both, so the routes and the sitemap follow.
+2. **`src/i18n/<code>.ts`** — copy `en.ts` and translate. It is typed as `Strings`,
+   so a missing key is a build error rather than a silently English paragraph.
+   Register it in the `STRINGS` record in `src/i18n/utils.ts`.
+3. **`src/pages/<code>/`** — `index.astro`, `privacy.mdx`, `imprint.mdx` and
+   `account-deletion.mdx`, mirroring `src/pages/de/`.
+4. **Optional:** the localized Google Play badge in `src/assets/badges/`, wired up in
+   `PLAY_BADGES` (`src/components/ui/StoreBadges.astro`). Without one the English
+   badge is used — Google's brand rules forbid translating it yourself.
+5. **Optional:** a `LOCALIZED_SLUGS` entry if that language should have translated
+   slugs.
+
+Two things stay English by design: `404.astro`, because GitHub Pages serves it for
+unmatched paths at any depth and the served path is unknowable at build time, and the
+redirect's starting point — only the unprefixed URLs redirect, so a shared `/de/` or
+`/fr/` link keeps its language.
+
+From three languages on, the header switch renders as a dropdown instead of a single
+link. No code change needed; it counts the locales.
 
 ## Deployment
 

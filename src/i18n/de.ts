@@ -26,7 +26,8 @@ export const de: Strings = {
   },
 
   lang: {
-    switchTo: "View in English",
+    label: "Sprache",
+    switchTo: "Sprache wechseln",
   },
 
   cta: {

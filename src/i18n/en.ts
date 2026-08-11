@@ -26,7 +26,10 @@ export const en = {
   },
 
   lang: {
-    switchTo: "Auf Deutsch ansehen",
+    /* Language names themselves are endonyms from LOCALE_META, not copy: a picker
+       that says "Deutsch" is what the German speaker looking for it recognises. */
+    label: "Language",
+    switchTo: "Change language",
   },
 
   cta: {
