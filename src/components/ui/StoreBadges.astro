@@ -81,17 +81,15 @@ const BADGE_WIDTH = 164;
     </a>
   </div>
 
-  {
-    showApk && (
-      <Button
-        href={RELEASES_URL}
-        variant="text"
-        icon="download"
-        external
-        class="text-body-md"
-      >
-        {s.cta.apk}
-      </Button>
-    )
-  }
+  {showApk && (
+    <Button
+      href={RELEASES_URL}
+      variant="text"
+      icon="download"
+      external
+      class="text-body-md"
+    >
+      {s.cta.apk}
+    </Button>
+  )}
 </div>

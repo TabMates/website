@@ -15,21 +15,19 @@ const s = t(locale);
   <SectionHeading id="how-heading" title={s.howItWorks.heading} />
 
   <ol class="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
-    {
-      s.howItWorks.steps.map((step, i) => (
-        <li class="flex flex-col gap-3">
-          <span
-            class="flex size-12 items-center justify-center rounded-pill bg-primary text-headline-sm font-bold text-on-primary"
-            aria-hidden="true"
-          >
-            {i + 1}
-          </span>
-          <h3 class="text-title-lg font-semibold text-on-bg">{step.title}</h3>
-          <p class="text-body-md text-pretty text-on-surface-variant">
-            {step.body}
-          </p>
-        </li>
-      ))
-    }
+    {s.howItWorks.steps.map((step, i) => (
+      <li class="flex flex-col gap-3">
+        <span
+          class="flex size-12 items-center justify-center rounded-pill bg-primary text-headline-sm font-bold text-on-primary"
+          aria-hidden="true"
+        >
+          {i + 1}
+        </span>
+        <h3 class="text-title-lg font-semibold text-on-bg">{step.title}</h3>
+        <p class="text-body-md text-pretty text-on-surface-variant">
+          {step.body}
+        </p>
+      </li>
+    ))}
   </ol>
 </Section>

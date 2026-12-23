@@ -53,9 +53,7 @@ const columns = [
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
       <div class="flex flex-col gap-3">
         <Logo size={30} />
-        <p
-          class="max-w-[26ch] text-body-md text-on-surface-variant text-pretty"
-        >
+        <p class="max-w-[26ch] text-body-md text-on-surface-variant text-pretty">
           {s.footer.tagline}
         </p>
         <a
@@ -69,38 +67,36 @@ const columns = [
         </a>
       </div>
 
-      {
-        columns.map((column) => (
-          <nav class="flex flex-col gap-3" aria-label={column.heading}>
-            <h2 class="text-label-lg font-semibold tracking-wide text-on-bg uppercase">
-              {column.heading}
-            </h2>
-            <ul class="flex flex-col gap-2">
-              {column.links.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
-                    class="inline-flex items-center gap-1.5 text-body-md text-on-surface-variant transition-colors hover:text-on-bg"
-                  >
-                    {link.label}
-                    {link.external && (
-                      <Icon name="external" class="size-3.5 opacity-60" />
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))
-      }
+      {columns.map((column) => (
+        <nav class="flex flex-col gap-3" aria-label={column.heading}>
+          <h2 class="text-label-lg font-semibold tracking-wide text-on-bg uppercase">
+            {column.heading}
+          </h2>
+          <ul class="flex flex-col gap-2">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  class="inline-flex items-center gap-1.5 text-body-md text-on-surface-variant transition-colors hover:text-on-bg"
+                >
+                  {link.label}
+                  {link.external && (
+                    <Icon name="external" class="size-3.5 opacity-60" />
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
     </div>
 
-    <div
-      class="mt-12 flex flex-col gap-2 border-t border-outline-variant pt-6 text-body-sm text-on-surface-variant sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p>© {year} {s.footer.copyright} · {s.footer.licence}</p>
+    <div class="mt-12 flex flex-col gap-2 border-t border-outline-variant pt-6 text-body-sm text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {year} {s.footer.copyright} · {s.footer.licence}
+      </p>
       <p>{s.footer.builtWith}</p>
     </div>
   </div>
