@@ -40,17 +40,15 @@ const icons: IconName[] = ["no-ads", "no-analytics", "server", "shield"];
   </div>
 
   <ul class="mt-12 grid gap-x-8 gap-y-9 sm:grid-cols-2">
-    {
-      s.privacyBlock.claims.map((claim, i) => (
-        <li class="flex gap-4">
-          <Icon name={icons[i]!} class="mt-0.5 size-6 shrink-0" />
-          <div class="flex flex-col gap-1.5">
-            <h3 class="text-title-lg font-semibold">{claim.title}</h3>
-            <p class="text-body-md text-pretty opacity-85">{claim.body}</p>
-          </div>
-        </li>
-      ))
-    }
+    {s.privacyBlock.claims.map((claim, i) => (
+      <li class="flex gap-4">
+        <Icon name={icons[i]!} class="mt-0.5 size-6 shrink-0" />
+        <div class="flex flex-col gap-1.5">
+          <h3 class="text-title-lg font-semibold">{claim.title}</h3>
+          <p class="text-body-md text-pretty opacity-85">{claim.body}</p>
+        </div>
+      </li>
+    ))}
   </ul>
 
   <div class="mt-12">

@@ -35,32 +35,26 @@ const shots = [
     sub={s.showcase.sub}
   />
 
-  {
-    /* Scroll-snaps on narrow screens instead of stacking four tall phone
-       renders vertically, which would push the rest of the page far down. */
-  }
-  <ul
-    class="mt-14 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible"
-  >
-    {
-      s.showcase.items.map((item, i) => (
-        <li class="flex w-[15rem] shrink-0 snap-center flex-col items-center gap-5 text-center lg:w-auto">
-          {/* 216px, not 244: four columns inside the 1120px measure leave ~246px
+  {/* Scroll-snaps on narrow screens instead of stacking four tall phone
+       renders vertically, which would push the rest of the page far down. */}
+  <ul class="mt-14 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
+    {s.showcase.items.map((item, i) => (
+      <li class="flex w-[15rem] shrink-0 snap-center flex-col items-center gap-5 text-center lg:w-auto">
+        {/* 216px, not 244: four columns inside the 1120px measure leave ~246px
               each, and the caption below needs the slack more than the bezel does. */}
-          <PhoneFrame
-            light={shots[i]!.light}
-            dark={shots[i]!.dark}
-            alt={item.alt}
-            width={216}
-          />
-          <div class="flex flex-col gap-1.5">
-            <h3 class="text-title-lg font-semibold text-on-bg">{item.title}</h3>
-            <p class="text-body-md text-pretty text-on-surface-variant">
-              {item.body}
-            </p>
-          </div>
-        </li>
-      ))
-    }
+        <PhoneFrame
+          light={shots[i]!.light}
+          dark={shots[i]!.dark}
+          alt={item.alt}
+          width={216}
+        />
+        <div class="flex flex-col gap-1.5">
+          <h3 class="text-title-lg font-semibold text-on-bg">{item.title}</h3>
+          <p class="text-body-md text-pretty text-on-surface-variant">
+            {item.body}
+          </p>
+        </div>
+      </li>
+    ))}
   </ul>
 </Section>

@@ -81,30 +81,24 @@ const langRedirect =
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
 
-    {
-      /* hreflang for both locales plus x-default, pointing at the same page.
+    {/* hreflang for both locales plus x-default, pointing at the same page.
          Slug translation is handled by localizePath, so this keeps working if
-         the German slugs ever diverge. */
-    }
-    {
-      !noindex &&
-        LOCALES.map((l) => (
-          <link
-            rel="alternate"
-            hreflang={LOCALE_META[l].html}
-            href={new URL(localizePath(slug, l), SITE_URL).href}
-          />
-        ))
-    }
-    {
-      !noindex && (
+         the German slugs ever diverge. */}
+    {!noindex &&
+      LOCALES.map((l) => (
         <link
           rel="alternate"
-          hreflang="x-default"
-          href={new URL(localizePath(slug, DEFAULT_LOCALE), SITE_URL).href}
+          hreflang={LOCALE_META[l].html}
+          href={new URL(localizePath(slug, l), SITE_URL).href}
         />
-      )
-    }
+      ))}
+    {!noindex && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(localizePath(slug, DEFAULT_LOCALE), SITE_URL).href}
+      />
+    )}
 
     <link
       rel="icon"
@@ -113,10 +107,8 @@ const langRedirect =
       href="/icons/favicon-32.png"
     />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    {
-      /* Matches the app's PWA theme_color (manifest.webmanifest:11) so the browser
-         chrome is the same colour as the installed app. */
-    }
+    {/* Matches the app's PWA theme_color (manifest.webmanifest:11) so the browser
+         chrome is the same colour as the installed app. */}
     <meta
       name="theme-color"
       content="#b05530"
@@ -140,12 +132,10 @@ const langRedirect =
     <meta property="og:image:alt" content={s.meta.ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    {
-      /* Theme resolution must run before first paint, or the page flashes light
+    {/* Theme resolution must run before first paint, or the page flashes light
          before switching to dark. Inlined and render-blocking on purpose — it is
          the only script in <head>, and it is ~10 lines. `is:inline` keeps Astro
-         from moving it into a deferred bundle, which would reintroduce the flash. */
-    }
+         from moving it into a deferred bundle, which would reintroduce the flash. */}
     <script is:inline>
       (function () {
         try {
@@ -162,8 +152,7 @@ const langRedirect =
       })();
     </script>
 
-    {
-      /* Browser-language detection. GitHub Pages serves static files, so there is
+    {/* Browser-language detection. GitHub Pages serves static files, so there is
          no Accept-Language to branch on server-side and this is the only place the
          redirect can happen. Render-blocking for the same reason as the theme script
          above: deferring it means a visible frame of English first.
@@ -171,8 +160,7 @@ const langRedirect =
          Rendered on every page rather than behind a template conditional — a script
          inside an Astro expression has its body parsed as JSX, and this one is mostly
          braces. `langRedirect` is null wherever the redirect must not fire, and the
-         first line then makes this a no-op. */
-    }
+         first line then makes this a no-op. */}
     <script is:inline define:vars={{ langRedirect }}>
       (function () {
         if (!langRedirect) return;

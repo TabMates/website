@@ -36,23 +36,19 @@ const markWidth = Math.round(size * MARK_ASPECT);
     class="shrink-0"
     aria-hidden="true"
   />
-  {
-    /* Two-tone wordmark, matching the Play Store feature graphic: "Tab" in the
+  {/* Two-tone wordmark, matching the Play Store feature graphic: "Tab" in the
        logo's burnt orange, "Mates" in the theme foreground so it inverts in dark
        mode instead of staying dark-on-dark.
 
        The wrapper is `inline-flex` so the two halves render as "TabMates", not
        "Tab Mates": a flex container drops whitespace-only text nodes between its
        children, which makes the pairing immune to however the formatter decides
-       to wrap these lines. */
-  }
-  {
-    !markOnly && (
-      <span class="inline-flex text-title-lg font-bold tracking-tight">
-        <span class="text-brand-orange">Tab</span>
-        <span class="text-on-bg">Mates</span>
-      </span>
-    )
-  }
+       to wrap these lines. */}
+  {!markOnly && (
+    <span class="inline-flex text-title-lg font-bold tracking-tight">
+      <span class="text-brand-orange">Tab</span>
+      <span class="text-on-bg">Mates</span>
+    </span>
+  )}
   {markOnly && <span class="sr-only">TabMates</span>}
 </span>
