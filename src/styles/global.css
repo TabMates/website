@@ -15,51 +15,55 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* ---- Light color scheme — Color.kt:5-33 ---- */
+  /* ---- Light color scheme — Color.kt, "Light ramp" ---- */
   --color-primary: #b05530;
   --color-on-primary: #ffffff;
-  --color-primary-container: #ffdbcd;
-  --color-on-primary-container: #3c0a00;
+  --color-primary-container: #f7e4db;
+  --color-on-primary-container: #5a2410;
 
-  --color-secondary: #2e6f63;
+  --color-secondary: #5f5a53;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #b4f1e4;
-  --color-on-secondary-container: #00201a;
+  --color-secondary-container: #ece9e4;
+  --color-on-secondary-container: #1d1b18;
 
-  --color-tertiary: #655790;
+  --color-tertiary: #5f5a53;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #ebddff;
-  --color-on-tertiary-container: #211548;
+  --color-tertiary-container: #ece9e4;
+  --color-on-tertiary-container: #3b3732;
 
-  --color-error: #ba1a1a;
+  --color-error: #b3261e;
   --color-on-error: #ffffff;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #410002;
+  --color-error-container: #f9e2df;
+  --color-on-error-container: #5c1210;
 
-  --color-bg: #fffbff;
-  --color-on-bg: #201a17;
-  --color-surface: #fffbff;
-  --color-on-surface: #201a17;
-  --color-surface-variant: #f5ddd5;
-  --color-on-surface-variant: #53433d;
+  --color-bg: #faf9f7;
+  --color-on-bg: #1d1b18;
+  --color-surface: #faf9f7;
+  --color-on-surface: #1d1b18;
+  --color-surface-variant: #f1efeb;
+  --color-on-surface-variant: #5f5a53;
+  /* Cards, always with an outline-variant hairline — HomeScreen.kt */
+  --color-surface-container-lowest: #ffffff;
 
-  --color-outline: #85736c;
-  --color-outline-variant: #d8c2ba;
+  --color-outline: #8b857c;
+  --color-outline-variant: #e5e2dc;
 
-  --color-inverse-surface: #362f2c;
-  --color-inverse-on-surface: #fbeeea;
-  --color-inverse-primary: #ffb59c;
+  --color-inverse-surface: #2e2c29;
+  --color-inverse-on-surface: #f4f2ef;
+  --color-inverse-primary: #f2a784;
 
-  /* ---- Extended semantic colors — Color.kt:65-87 ---- */
-  --color-positive: #2e7d32;
-  --color-positive-container: #c8e6c9;
-  --color-on-positive-container: #1b5e20;
-  --color-negative: #c62828;
-  --color-negative-container: #ffcdd2;
-  --color-on-negative-container: #b71c1c;
-  --color-settled: #78909c;
-  --color-settled-container: #e0e7ea;
-  --color-on-settled-container: #455a64;
+  /* ---- Extended semantic colors — Color.kt, extended_light_* ---- */
+  --color-positive: #2e7d4f;
+  --color-positive-container: #e3f0e7;
+  --color-on-positive-container: #1c4d30;
+  --color-negative: #b3261e;
+  --color-negative-container: #f9e2df;
+  --color-on-negative-container: #5c1210;
+  --color-settled: #7a746c;
+  --color-settled-container: #ece9e4;
+  --color-on-settled-container: #3b3732;
+  /* The accent as text: links and text buttons. */
+  --color-accent-text: #a34a26;
 
   /* ---- Brand logo two-tone — docs/images/logo.svg, ic_logo.xml ---- */
   --color-brand-cream: #fbe9c7;
@@ -124,55 +128,57 @@
 }
 
 /*
- * Dark scheme — Color.kt:35-63.
+ * Dark scheme — Color.kt, "Dark ramp" and extended_dark_*.
  * Unlayered, so it outranks the `@layer theme` vars Tailwind emits for the block above.
  * Every utility (bg-primary, text-on-bg, …) resolves through these vars, so the whole
  * site re-themes without a single `dark:` class in the markup.
  */
 .dark {
-  --color-primary: #ffb59c;
-  --color-on-primary: #612000;
-  --color-primary-container: #b05530;
-  --color-on-primary-container: #ffdbd0;
+  --color-primary: #f2a784;
+  --color-on-primary: #4a1a06;
+  --color-primary-container: #4a2618;
+  --color-on-primary-container: #ffdbcc;
 
-  --color-secondary: #98d5c8;
-  --color-on-secondary: #003830;
-  --color-secondary-container: #1a5049;
-  --color-on-secondary-container: #b4f1e4;
+  --color-secondary: #a9a49d;
+  --color-on-secondary: #1d1b18;
+  --color-secondary-container: #2a2826;
+  --color-on-secondary-container: #edebe7;
 
-  --color-tertiary: #d0bfff;
-  --color-on-tertiary: #36295e;
-  --color-tertiary-container: #4d4077;
-  --color-on-tertiary-container: #ebddff;
+  --color-tertiary: #a9a49d;
+  --color-on-tertiary: #1d1b18;
+  --color-tertiary-container: #2a2826;
+  --color-on-tertiary-container: #d6d2cb;
 
-  --color-error: #ffb4ab;
-  --color-on-error: #690005;
-  --color-error-container: #93000a;
-  --color-on-error-container: #ffdad6;
+  --color-error: #f2857e;
+  --color-on-error: #4a0b08;
+  --color-error-container: #4a1f1c;
+  --color-on-error-container: #fadad6;
 
-  --color-bg: #201a17;
-  --color-on-bg: #ece0dc;
-  --color-surface: #201a17;
-  --color-on-surface: #ece0dc;
-  --color-surface-variant: #53433d;
-  --color-on-surface-variant: #d8c2ba;
+  --color-bg: #151413;
+  --color-on-bg: #edebe7;
+  --color-surface: #151413;
+  --color-on-surface: #edebe7;
+  --color-surface-variant: #221f1d;
+  --color-on-surface-variant: #a9a49d;
+  --color-surface-container-lowest: #100f0e;
 
-  --color-outline: #a08d85;
-  --color-outline-variant: #53433d;
+  --color-outline: #86817a;
+  --color-outline-variant: #302d2a;
 
-  --color-inverse-surface: #ece0dc;
-  --color-inverse-on-surface: #362f2c;
+  --color-inverse-surface: #edebe7;
+  --color-inverse-on-surface: #2e2c29;
   --color-inverse-primary: #b05530;
 
-  --color-positive: #81c784;
-  --color-positive-container: #1b5e20;
-  --color-on-positive-container: #c8e6c9;
-  --color-negative: #ef9a9a;
-  --color-negative-container: #b71c1c;
-  --color-on-negative-container: #ffcdd2;
-  --color-settled: #b0bec5;
-  --color-settled-container: #37474f;
-  --color-on-settled-container: #cfd8dc;
+  --color-positive: #6ccb94;
+  --color-positive-container: #1c3326;
+  --color-on-positive-container: #c5ebd3;
+  --color-negative: #f2857e;
+  --color-negative-container: #4a1f1c;
+  --color-on-negative-container: #fadad6;
+  --color-settled: #a9a49d;
+  --color-settled-container: #2a2826;
+  --color-on-settled-container: #d6d2cb;
+  --color-accent-text: #f2a784;
 }
 
 /* ---------------------------------------------------------------- base ---- */
@@ -272,7 +278,7 @@
 }
 
 .legal-prose a {
-  color: var(--color-primary);
+  color: var(--color-accent-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

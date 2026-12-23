@@ -64,14 +64,14 @@ src/
 size is copied from the app's own design system so the site and the app read as one
 product. If the app's palette changes, change it here to match.
 
-| Token group       | Source of truth in [TabMates/app](https://github.com/TabMates/app)        |
-| ----------------- | ------------------------------------------------------------------------- |
-| Light colours     | `core/designsystem/.../theme/Color.kt:5-33`                               |
-| Dark colours      | `core/designsystem/.../theme/Color.kt:35-63`                              |
-| positive/negative | `core/designsystem/.../theme/Color.kt:65-87` (the `ExtendedColors` block) |
-| Corner radii      | `core/designsystem/.../theme/Shape.kt:7-14`                               |
-| Type scale        | `core/designsystem/.../theme/Type.kt:10-131`                              |
-| Logo              | `docs/images/logo.svg` (cream `#FBE9C7` + burnt orange `#D2762A`)         |
+| Token group       | Source of truth in [TabMates/app](https://github.com/TabMates/app) |
+| ----------------- | ------------------------------------------------------------------ |
+| Light colours     | `core/designsystem/.../theme/Color.kt` ("Light ramp")              |
+| Dark colours      | `core/designsystem/.../theme/Color.kt` ("Dark ramp")               |
+| positive/negative | `core/designsystem/.../theme/Color.kt` (`extended_*`)              |
+| Corner radii      | `core/designsystem/.../theme/Shape.kt:7-14`                        |
+| Type scale        | `core/designsystem/.../theme/Type.kt:10-131`                       |
+| Logo              | `docs/images/logo.svg` (cream `#FBE9C7` + burnt orange `#D2762A`)  |
 
 Two intentional deviations from a pure port, both documented inline in
 `global.css`:

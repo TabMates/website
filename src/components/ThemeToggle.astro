@@ -27,6 +27,7 @@ const s = t(locale);
     if (!btn) return;
     btn.addEventListener("click", () => {
       const isDark = document.documentElement.classList.toggle("dark");
+      window.syncThemeColor();
       try {
         localStorage.setItem("tabmates-theme", isDark ? "dark" : "light");
       } catch (e) {

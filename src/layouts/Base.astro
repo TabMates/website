@@ -107,16 +107,16 @@ const langRedirect =
       href="/icons/favicon-32.png"
     />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    {/* Matches the app's PWA theme_color (manifest.webmanifest:11) so the browser
-         chrome is the same colour as the installed app. */}
+    {/* The page background per scheme, same as the app's index.html. The script
+         below overrides both tags when the chosen theme differs from the OS one. */}
     <meta
       name="theme-color"
-      content="#b05530"
+      content="#faf9f7"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#201a17"
+      content="#151413"
       media="(prefers-color-scheme: dark)"
     />
 
@@ -133,10 +133,18 @@ const langRedirect =
     <meta name="twitter:card" content="summary_large_image" />
 
     {/* Theme resolution must run before first paint, or the page flashes light
-         before switching to dark. Inlined and render-blocking on purpose — it is
-         the only script in <head>, and it is ~10 lines. `is:inline` keeps Astro
-         from moving it into a deferred bundle, which would reintroduce the flash. */}
+         before switching to dark. Inlined and render-blocking on purpose — so
+         keep it small. `is:inline` keeps Astro from moving it into a deferred bundle, which would reintroduce the flash. */}
     <script is:inline>
+      /* Also called by ThemeToggle.astro. */
+      window.syncThemeColor = function () {
+        var dark = document.documentElement.classList.contains("dark");
+        document
+          .querySelectorAll('meta[name="theme-color"]')
+          .forEach(function (tag) {
+            tag.setAttribute("content", dark ? "#151413" : "#faf9f7");
+          });
+      };
       (function () {
         try {
           var stored = localStorage.getItem("tabmates-theme");
@@ -149,6 +157,7 @@ const langRedirect =
           /* localStorage blocked (private mode, strict settings) — fall back to
              the CSS default, which is the light scheme. */
         }
+        window.syncThemeColor();
       })();
     </script>
 
