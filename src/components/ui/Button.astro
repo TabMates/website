@@ -39,7 +39,7 @@ const base =
 /**
  * The secondary variant deliberately sets **no** text or border colour of its own
  * and derives everything from `currentColor`, so it works unchanged on the light
- * page, on the mint privacy band, and on the inverted open-source band.
+ * page, on the neutral privacy band, and on the inverted open-source band.
  *
  * The alternative — a fixed `text-on-bg` here plus a `text-…` override at the call
  * site — silently breaks: two same-specificity Tailwind utilities are resolved by
@@ -51,7 +51,7 @@ const variants = {
   primary: "bg-primary text-on-primary hover:bg-on-primary-container",
   secondary:
     "border border-current/30 hover:border-current/60 hover:bg-current/10",
-  text: "text-primary hover:underline underline-offset-4 px-0",
+  text: "text-accent-text hover:underline underline-offset-4 px-0",
 } as const;
 
 const sizes = {
