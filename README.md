@@ -17,7 +17,7 @@ privacy section of the landing page.
 
 ## Quick start
 
-Requires Node 22 (see `.nvmrc`).
+Requires Node 24 (see `.nvmrc`).
 
 ```bash
 npm ci
